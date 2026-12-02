@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkinSense</title>
+<meta name="description" content="Build a body-care routine by area: the right strength, how often to use it, and what to expect. Private and offline-first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and calm: a careful pharmacist talking, never a salesperson
+   IDEA a pharmacy label: each product is a dispensing label with dose, days and duration
+   PICTURE the body map, a neutral figure on a deep teal field, areas lit in coral when chosen
+   COLOUR white ground, deep teal field, coral selection, pale pink and aqua label zones
+   TYPE Schibsted Grotesk throughout, heavy titles, regular body
+   LAYOUT laptop: teal band with figure left and area editor right, labels below; phone: title, figure, editor, labels */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1517);--ink:light-dark(#121a1c,#e9f0f1);--muted:light-dark(#4b5a5e,#a6b6b9);
+--line:light-dark(#d3e0e2,#24393c);--band:light-dark(#0f4b53,#0a3136);--band-ink:#f2fafa;--band-muted:#b8d8db;
+--pale:light-dark(#e9f4f3,#11272a);--card:light-dark(#ffffff,#122023);--fig:light-dark(#d4e8ea,#2a4c51);--fig-line:light-dark(#0b3a40,#86b9bf);
+--sel:#ff7a66;--sel-ink:#3a0c05;--pink:light-dark(#ffe3e8,#3a1a22);--pink-ink:light-dark(#7a1f33,#ffc2cf);
+--warn-bg:light-dark(#fff1d6,#33280e);--warn-ink:light-dark(#6b4500,#ffd690);
+--bad-bg:light-dark(#fde4e1,#3b1613);--bad-ink:light-dark(#8a1c10,#ffb6aa);
+--ok-bg:light-dark(#e1f3e8,#10291c);--ok-ink:light-dark(#14532d,#a2e5bd);
+--focus:#ff9f1c;--r:12px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,46px);font-weight:800}
+h2{font-size:clamp(24px,3vw,30px);font-weight:800}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.band{padding-block:clamp(24px,4vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:var(--band-ink);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs a{padding:10px 14px;border-radius:999px;text-decoration:none;font-weight:500;color:var(--band-muted);min-height:44px;display:inline-flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--band-ink);color:var(--band)}
+.tabs a:hover{color:var(--band-ink)}
+.tabs a[aria-current=page]:hover{color:var(--band)}
+.disc{background:var(--pink);color:var(--pink-ink);font-size:14px;padding:8px max(5vw,16px);text-align:center}
+.remind{background:var(--warn-bg);color:var(--warn-ink);padding:10px max(5vw,16px);font-size:15px}
+.hero{background:var(--band);color:var(--band-ink)}
+.hero .muted{color:var(--band-muted)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-top:20px}
+@media(min-width:700px){.mapgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}.figbox{position:sticky;top:84px}}
+.figbox{background:color-mix(in srgb,var(--band) 70%,#000 30%);border-radius:20px;padding:14px;display:grid;gap:10px}
+.figbox svg{width:100%;height:auto;max-height:520px;display:block}
+.seg{display:inline-flex;background:color-mix(in srgb,var(--band-ink) 14%,transparent);border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:999px;padding:8px 16px;min-height:40px;font-weight:500;color:inherit}
+.seg button[aria-pressed=true]{background:var(--band-ink);color:var(--band)}
+.light .seg{background:var(--pale)}
+.light .seg button[aria-pressed=true]{background:var(--band);color:var(--band-ink)}
+.rg{cursor:pointer;outline:none}
+.rg>*{fill:var(--fig);stroke:var(--fig-line);stroke-width:1.5;transition:fill .15s}
+.rg:hover>*{fill:color-mix(in srgb,var(--sel) 45%,var(--fig))}
+.rg[aria-pressed=true]>*{fill:var(--sel);stroke:#fff}
+.rg:focus-visible>*{stroke:var(--focus);stroke-width:4}
+.deco{fill:var(--fig);stroke:var(--fig-line);stroke-width:1.5}
+.panel .muted{color:var(--muted)}
+.panel{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(16px,2.4vw,24px);display:grid;gap:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px}
+.chip[aria-pressed=true]{background:var(--band);border-color:var(--band);color:var(--band-ink)}
+.chip.add{border-style:dashed}
+.areaed{border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:10px}
+.areaed header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{border:1.5px solid var(--ink);background:transparent;border-radius:999px;padding:10px 18px;min-height:44px;font-weight:700}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.quiet{border-color:var(--line);font-weight:500}
+.btn.icon{padding:8px 12px;min-height:40px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+textarea,input[type=text],input[type=url],input[type=password],select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);font-size:16px}
+textarea{min-height:84px;resize:vertical}
+label{font-weight:500}
+.note{border-radius:10px;padding:10px 14px;font-size:15px}
+.n-warn{background:var(--warn-bg);color:var(--warn-ink)}
+.n-bad{background:var(--bad-bg);color:var(--bad-ink)}
+.n-ok{background:var(--ok-bg);color:var(--ok-ink)}
+.n-info{background:var(--pale);color:var(--ink)}
+.err{color:var(--bad-ink);font-size:14px}
+.week{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.week th,.week td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+.week th:first-child,.week td:first-child{text-align:left}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--band)}
+.dot.ex{background:var(--sel)}
+.scroll{overflow-x:auto}
+.labels{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+.area{border:2px solid var(--ink);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.area>header{background:var(--ink);color:var(--bg);padding:12px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline}
+.area>header h3{color:var(--bg)}
+.item{padding:14px 16px;border-top:1px solid var(--line);display:grid;gap:6px}
+.item:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--pale);color:var(--ink);white-space:nowrap}
+.tag.pair{background:var(--pink);color:var(--pink-ink)}
+.tag.base{background:var(--ok-bg);color:var(--ok-ink)}
+.dose{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;font-size:15px}
+.dose dt{color:var(--muted)}
+.dose dd{margin:0}
+.nowrap{white-space:nowrap}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px 16px;background:var(--pale);font-size:14px}
+.tl b{display:block;font-size:13px}
+@media(max-width:600px){.tl{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{border:1.5px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:14px}
+.grid2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.card{border:1.5px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.4vw,22px);background:var(--card);display:grid;gap:12px;align-content:start}
+.q{display:grid;gap:6px}
+.qs{display:flex;flex-wrap:wrap;gap:6px}
+.qs button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px}
+.qs button[aria-pressed=true]{background:var(--band);color:var(--band-ink);border-color:var(--band)}
+.list{display:grid;gap:0}
+.li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.li:first-child{border-top:0}
+.sev{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.sev.high{background:var(--bad-ink);color:var(--bad-bg)}
+.sev.medium{background:var(--warn-ink);color:var(--warn-bg)}
+.qty{display:inline-flex;align-items:center;gap:6px}
+.qty button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.thumbs figure{margin:0;flex:none;width:96px;scroll-snap-align:start;font-size:12px;text-align:center}
+.thumbs img{width:96px;height:96px;object-fit:cover;border-radius:10px;display:block}
+.ba{position:relative;aspect-ratio:1;max-width:420px;border-radius:12px;overflow:hidden;background:var(--pale)}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 50%)}
+.ba .bar{position:absolute;top:0;bottom:0;left:50%;width:3px;background:#fff;transform:translateX(-1px)}
+input[type=range]{width:100%;accent-color:var(--sel);height:44px}
+.price{font-variant-numeric:tabular-nums;white-space:nowrap}
+.empty{border:2px dashed var(--line);border-radius:var(--r);padding:28px;text-align:center;display:grid;gap:12px;justify-items:center}
+.sheet{background:#fff;color:#111;border:1px solid #ccc;border-radius:8px;padding:24px;display:grid;gap:14px;max-width:820px}
+.sheet h2,.sheet h3{color:#111}
+.sheet .tag{background:#eee;color:#111}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+@media(max-width:600px){.top{position:static}.tabs{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}.tabs a{flex:none;padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.top,.disc,.remind,.noprint,footer,.hero{display:none!important}body{background:#fff;color:#000}.sheet{border:0}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#map" aria-label="SkinSense home">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#ff7a66"/><path d="M9 17c1.5 2 3 3 5 3s3.5-1 5-3M10 10.5h.01M18 10.5h.01" stroke="#3a0c05" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+    SkinSense
+  </a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#map" data-view="map">Body map</a>
+    <a href="#coach" data-view="coach">Coach</a>
+    <a href="#cart" data-view="cart">Smart cart</a>
+  </nav>
+</header>
+<p class="disc" role="note">Not medical advice. If your skin is painful, severe or getting worse, see a dermatologist.</p>
+<div id="remind" aria-live="polite"></div>
+<main id="app" tabindex="-1">
+  <section class="band"><div class="wrap"><p class="muted">Loading your routine builder…</p></div></section>
+</main>
+<footer>
+  <div class="wrap">SkinSense keeps everything on this device. Profiles, check-ins and photos never leave your browser. The product list is a generic, ingredient-based sample.</div>
+</footer>
+<script type="module">
+{
+const CATALOG = {"version": 1, "currency": "INR", "note": "Generic, ingredient-based sample catalog. Swap this file to use your own range; keep the field names.", "products": [{"id": "wash-intimate-ph", "name": "Gentle pH-balanced wash", "type": "wash", "active": "Mild surfactants, pH 5", "active_pct": 0, "what_it_does": "Cleans without acids or scent, so it is safe for the bikini line and other sensitive zones.", "concerns": ["ingrowns", "dryness", "odour"], "safe_areas": ["back", "shoulders", "arms", "underarms", "torso", "legs", "bikini"], "intimate_safe": true, "fragrance": false, "fragrance_longevity_note": null, "exfoliant": false, "rinse_off": true, "strength_tier": "gentle", "max_uses_per_week": {"low": 7, "medium": 7, "high": 7}, "pair_with": null, "lather": "medium", "pumps_per_use": 2, "size_ml": 200, "price": 299}, {"id": "wash-hydrating", "name": "Hydrating cream wash", "type": "wash", "active": "Glycerin and oat lipids", "active_pct": 5, "what_it_does": "A soft, non-stripping wash for the days you skip an active wash.", "concerns": ["dryness"], "safe_areas": ["back", "shoulders", "arms", "underarms", "torso", "legs"], "intimate_safe": false, "fragrance": false, "fragrance_longevity_note": null, "exfoliant": false, "rinse_off": true, "strength_tier": "gentle", "max_uses_per_week": {"low": 7, "medium": 7, "high": 7}, "pair_with": null, "lather": "high", "pumps_per_use": 2, "size_ml": 400, "price": 349}, {"id": "wash-salicylic-05", "name": "Calm 0.5% salicylic wash", "type": "wash", "active": "Salicylic acid (BHA)", "active_pct": 0.5, "what_it_does": "A low-strength, fragrance-free BHA wash that keeps pores clear with little risk of stinging.", "concerns": ["breakouts", "bumps", "oiliness"], "safe_areas": ["back", "shoulders", "torso", "arms", "legs"], "intimate_safe": false, "fragrance": false, "fragrance_longevity_note": null, "exfoliant": true, "rinse_off": true, "strength_tier": "gentle", "max_uses_per_week": {"low": 7, "medium": 5, "high": 3}, "pair_with": "lotion", "lather": "medium", "pumps_per_use": 2, "size_ml": 250, "price": 329}, {"id": "wash-salicylic-1", "name": "Clarifying 1% salicylic wash", "type": "wash", "active": "Salicylic acid (BHA)", "active_pct": 1, "what_it_does": "Unclogs pores on oily areas such as the back and shoulders.", "concerns": ["breakouts", "bumps", "oiliness"], "safe_areas": ["back", "shoulders", "torso", "arms", "legs"], "intimate_safe": false, "fragrance": true, "fragrance_longevity_note": null, "exfoliant": true, "rinse_off": true, "strength_tier": "medium", "max_uses_per_week": {"low": 5, "medium": 3, "high": 2}, "pair_with": "lotion", "lather": "low", "pumps_per_use": 5, "size_ml": 250, "price": 349}, {"id": "wash-aha-bha-5", "name": "Smoothing 5% AHA/BHA wash", "type": "wash", "active": "Lactic 3%, glycolic 1%, salicylic 1%", "active_pct": 5, "what_it_does": "Loosens the keratin plugs behind rough bumps and evens out dull, uneven texture.", "concerns": ["bumps", "dark_marks", "ingrowns", "tan"], "safe_areas": ["arms", "legs", "back", "shoulders", "torso"], "intimate_safe": false, "fragrance": true, "fragrance_longevity_note": null, "exfoliant": true, "rinse_off": true, "strength_tier": "medium", "max_uses_per_week": {"low": 4, "medium": 3, "high": 2}, "pair_with": "cream", "lather": "low", "pumps_per_use": 5, "size_ml": 250, "price": 399}, {"id": "wash-peroxide-4", "name": "Oxidising 4% peroxide wash", "type": "wash", "active": "Benzoyl peroxide", "active_pct": 4, "what_it_does": "Targets deep, stubborn breakouts on the back and chest. Can bleach towels and fabric.", "concerns": ["breakouts"], "safe_areas": ["back", "shoulders", "torso"], "intimate_safe": false, "fragrance": false, "fragrance_longevity_note": null, "exfoliant": false, "rinse_off": true, "strength_tier": "strong", "max_uses_per_week": {"low": 4, "medium": 3, "high": 0}, "pair_with": "lotion", "lather": "medium", "pumps_per_use": 2, "size_ml": 200, "price": 349}, {"id": "scrub-aha-12", "name": "Resurfacing 12% AHA scrub", "type": "scrub", "active": "Lactic and glycolic acid with fine beads", "active_pct": 12, "what_it_does": "A weekly polish for stubborn rough patches and dullness. Strong; not for sensitive skin.", "concerns": ["bumps", "dark_marks", "ingrowns", "tan", "rough_patches"], "safe_areas": ["arms", "legs", "back"], "intimate_safe": false, "fragrance": true, "fragrance_longevity_note": null, "exfoliant": true, "rinse_off": true, "strength_tier": "strong", "max_uses_per_week": {"low": 2, "medium": 1, "high": 0}, "pair_with": "cream", "lather": "low", "pumps_per_use": null, "dose_ml": 10, "size_ml": 200, "price": 499}, {"id": "lotion-ceramide", "name": "Barrier ceramide lotion", "type": "lotion", "active": "Ceramides, cholesterol, fatty acids", "active_pct": 3, "what_it_does": "Rebuilds the skin barrier and calms tightness after active washes.", "concerns": ["dryness"], "safe_areas": ["back", "shoulders", "arms", "underarms", "torso", "legs"], "intimate_safe": false, "fragrance": false, "fragrance_longevity_note": null, "exfoliant": false, "rinse_off": false, "strength_tier": "gentle", "max_uses_per_week": {"low": 7, "medium": 7, "high": 7}, "pair_with": null, "lather": null, "pumps_per_use": 3, "size_ml": 300, "price": 449}, {"id": "lotion-urea-10", "name": "Softening 10% urea lotion", "type": "lotion", "active": "Urea", "active_pct": 10, "what_it_does": "Draws water into dry skin and softens mild roughness.", "concerns": ["dryness", "bumps", "rough_patches"], "safe_areas": ["arms", "legs", "torso", "back", "shoulders"], "intimate_safe": false, "fragrance": false, "fragrance_longevity_note": null, "exfoliant": false, "rinse_off": false, "strength_tier": "gentle", "max_uses_per_week": {"low": 7, "medium": 7, "high": 7}, "pair_with": null, "lather": null, "pumps_per_use": 3, "size_ml": 250, "price": 399}, {"id": "cream-urea-20", "name": "Intensive 20% urea cream", "type": "cream", "active": "Urea", "active_pct": 20, "what_it_does": "Softens rough bumps and thick, flaky patches without the sting of strong acids.", "concerns": ["bumps", "dryness", "rough_patches"], "safe_areas": ["arms", "legs", "back", "shoulders"], "intimate_safe": false, "fragrance": false, "fragrance_longevity_note": null, "exfoliant": false, "rinse_off": false, "strength_tier": "medium", "max_uses_per_week": {"low": 7, "medium": 7, "high": 7}, "pair_with": null, "lather": null, "pumps_per_use": 3, "size_ml": 300, "price": 599}, {"id": "lotion-lactic-5", "name": "Smoothing 5% lactic lotion", "type": "lotion", "active": "Lactic acid (AHA)", "active_pct": 5, "what_it_does": "A leave-on AHA that keeps working on bumps and uneven tone for hours after the shower.", "concerns": ["bumps", "dark_marks", "tan"], "safe_areas": ["arms", "legs", "back", "shoulders", "torso"], "intimate_safe": false, "fragrance": false, "fragrance_longevity_note": null, "exfoliant": true, "rinse_off": false, "strength_tier": "medium", "max_uses_per_week": {"low": 7, "medium": 4, "high": 2}, "pair_with": null, "lather": null, "pumps_per_use": 3, "size_ml": 200, "price": 399}, {"id": "serum-brightening", "name": "Brightening serum", "type": "serum", "active": "Niacinamide 10%, tranexamic acid 2%", "active_pct": 12, "what_it_does": "A leave-on that fades dark marks gradually. Works best with daily sunscreen on exposed skin.", "concerns": ["dark_marks", "tan"], "safe_areas": ["back", "shoulders", "arms", "underarms", "torso", "legs"], "intimate_safe": false, "fragrance": false, "fragrance_longevity_note": null, "exfoliant": false, "rinse_off": false, "strength_tier": "medium", "max_uses_per_week": {"low": 7, "medium": 7, "high": 4}, "pair_with": null, "lather": null, "pumps_per_use": 2, "size_ml": 50, "price": 649, "dose_ml": 1.5}, {"id": "lotion-even-tone", "name": "Even-tone lotion", "type": "lotion", "active": "Niacinamide", "active_pct": 4, "what_it_does": "A gentle, fragrance-free leave-on for mild dark marks, including the bikini line.", "concerns": ["dark_marks", "dryness", "tan"], "safe_areas": ["back", "shoulders", "arms", "underarms", "torso", "legs", "bikini"], "intimate_safe": true, "fragrance": false, "fragrance_longevity_note": null, "exfoliant": false, "rinse_off": false, "strength_tier": "gentle", "max_uses_per_week": {"low": 7, "medium": 7, "high": 7}, "pair_with": null, "lather": null, "pumps_per_use": 3, "size_ml": 200, "price": 449}, {"id": "gel-post-shave", "name": "Soothing post-shave gel", "type": "lotion", "active": "Aloe and panthenol", "active_pct": 2, "what_it_does": "Calms razor bumps and redness after shaving or waxing. Fragrance-free.", "concerns": ["ingrowns", "razor_burn"], "safe_areas": ["bikini", "legs", "underarms", "arms"], "intimate_safe": true, "fragrance": false, "fragrance_longevity_note": null, "exfoliant": false, "rinse_off": false, "strength_tier": "gentle", "max_uses_per_week": {"low": 7, "medium": 7, "high": 7}, "pair_with": null, "lather": null, "pumps_per_use": 2, "size_ml": 100, "price": 299, "dose_ml": 2}, {"id": "serum-mandelic-5", "name": "Ingrown relief serum", "type": "serum", "active": "Mandelic acid (AHA)", "active_pct": 5, "what_it_does": "A mild leave-on AHA that frees trapped hairs. Fragrance-free and safe on the bikini line.", "concerns": ["ingrowns", "bumps"], "safe_areas": ["bikini", "legs", "underarms", "arms"], "intimate_safe": true, "fragrance": false, "fragrance_longevity_note": null, "exfoliant": true, "rinse_off": false, "strength_tier": "medium", "max_uses_per_week": {"low": 4, "medium": 3, "high": 2}, "pair_with": null, "lather": null, "pumps_per_use": 2, "size_ml": 50, "price": 499, "dose_ml": 1}, {"id": "rollon-zinc", "name": "Gentle zinc roll-on", "type": "roll-on", "active": "Zinc ricinoleate", "active_pct": 2, "what_it_does": "Traps odour without acids. Fragrance-free; the gentlest underarm option.", "concerns": ["odour"], "safe_areas": ["underarms"], "intimate_safe": false, "fragrance": false, "fragrance_longevity_note": "No added scent, so nothing competes with your perfume.", "exfoliant": false, "rinse_off": false, "strength_tier": "gentle", "max_uses_per_week": {"low": 7, "medium": 7, "high": 7}, "pair_with": null, "lather": null, "pumps_per_use": 1, "dose_ml": 0.5, "size_ml": 50, "price": 279}, {"id": "rollon-aha-bha-4-unscented", "name": "4% AHA/BHA roll-on, unscented", "type": "roll-on", "active": "Lactic and salicylic acid", "active_pct": 4, "what_it_does": "Lowers the skin pH so odour bacteria struggle, and evens out underarm tone over time.", "concerns": ["odour", "dark_marks"], "safe_areas": ["underarms"], "intimate_safe": false, "fragrance": false, "fragrance_longevity_note": "No added scent, so it won't clash with your perfume. Odour control comes from the acids and lasts through the day.", "exfoliant": true, "rinse_off": false, "strength_tier": "medium", "max_uses_per_week": {"low": 7, "medium": 7, "high": 4}, "pair_with": null, "lather": null, "pumps_per_use": 1, "dose_ml": 0.5, "size_ml": 50, "price": 349}, {"id": "rollon-aha-bha-4-scented", "name": "4% AHA/BHA roll-on, scented", "type": "roll-on", "active": "Lactic and salicylic acid", "active_pct": 4, "what_it_does": "Same acids as the unscented version, with a light fresh scent.", "concerns": ["odour", "dark_marks"], "safe_areas": ["underarms"], "intimate_safe": false, "fragrance": true, "fragrance_longevity_note": "The scent is a light top note. Many people find it fades within 2 to 3 hours, while the acids keep working on odour.", "exfoliant": true, "rinse_off": false, "strength_tier": "medium", "max_uses_per_week": {"low": 7, "medium": 7, "high": 4}, "pair_with": null, "lather": null, "pumps_per_use": 1, "dose_ml": 0.5, "size_ml": 50, "price": 349}]};
+const RULES = {"version": 1, "ml_per_pump": 2, "tiers": ["gentle", "medium", "strong"], "sensitivity_cap": {"low": "strong", "medium": "medium", "high": "gentle"}, "areas": [{"id": "back", "label": "Back", "views": ["back"], "intimate": false}, {"id": "shoulders", "label": "Shoulders", "views": ["front", "back"], "intimate": false}, {"id": "arms", "label": "Arms", "views": ["front", "back"], "intimate": false}, {"id": "underarms", "label": "Underarms", "views": ["front"], "intimate": false}, {"id": "torso", "label": "Chest and stomach", "views": ["front"], "intimate": false}, {"id": "legs", "label": "Legs", "views": ["front", "back"], "intimate": false}, {"id": "bikini", "label": "Bikini line", "views": ["front"], "intimate": true}], "concerns": [{"id": "bumps", "label": "Rough bumps"}, {"id": "dark_marks", "label": "Dark marks"}, {"id": "dryness", "label": "Dryness or flaking"}, {"id": "odour", "label": "Odour"}, {"id": "ingrowns", "label": "Ingrown hairs"}, {"id": "breakouts", "label": "Breakouts"}, {"id": "tan", "label": "Tan or dullness"}, {"id": "rough_patches", "label": "Rough elbows or knees"}, {"id": "razor_burn", "label": "Razor burn"}, {"id": "oiliness", "label": "Oily, congested skin"}], "area_concerns": {"back": ["breakouts", "oiliness", "bumps", "dark_marks", "tan", "dryness"], "shoulders": ["breakouts", "oiliness", "bumps", "dark_marks", "tan", "dryness"], "arms": ["bumps", "rough_patches", "dark_marks", "tan", "dryness", "ingrowns", "razor_burn"], "underarms": ["odour", "dark_marks", "ingrowns", "razor_burn"], "torso": ["breakouts", "oiliness", "dark_marks", "tan", "dryness"], "legs": ["bumps", "rough_patches", "dark_marks", "tan", "dryness", "ingrowns", "razor_burn"], "bikini": ["ingrowns", "razor_burn", "dark_marks"]}, "min_effective_tier": {"breakouts": "medium", "bumps": "medium", "dark_marks": "medium", "dryness": "gentle", "odour": "medium", "ingrowns": "medium", "tan": "medium", "rough_patches": "medium", "razor_burn": "gentle", "oiliness": "gentle"}, "rules": [{"id": "no_fragrance_intimate", "theme": "T1", "text": "No fragranced product on intimate areas. Use an intimate-safe, fragrance-free wash there instead."}, {"id": "no_double_exfoliant", "theme": "T3", "text": "Never two exfoliants on the same area on the same day."}, {"id": "tier_cap_by_sensitivity", "theme": "T5", "text": "Strength is capped by sensitivity: high allows gentle only, medium allows up to medium."}, {"id": "wash_cap_dry_or_sensitive", "theme": "T3", "text": "Active washes are capped at 3 uses a week for dry or highly sensitive skin.", "max_active_wash_uses": 3}, {"id": "exfoliant_needs_leave_on", "theme": "T4", "text": "Any rinse-off exfoliant must be paired with a leave-on product."}], "coach": {"high_irritation_wash_limit": 3, "cut_back_to": 3, "worse_weeks_to_pause": 2, "reminder_days_before": 5}, "timelines": {"breakouts": {"w2": "Many people notice fewer new spots starting.", "w6": "Breakouts are usually calmer; existing marks may still show.", "w12": "Most people see a clear difference. Keep going to maintain it."}, "bumps": {"w2": "Skin often feels smoother to the touch before it looks different.", "w6": "Many people notice fewer, flatter bumps.", "w12": "Bumps usually look clearly reduced. They tend to return if you stop completely."}, "dark_marks": {"w2": "Little visible change is normal at this point.", "w6": "Many people notice marks starting to soften at the edges.", "w12": "Marks are often noticeably lighter. Deep or old marks can take longer."}, "dryness": {"w2": "Tightness and flaking usually ease within days to two weeks.", "w6": "Skin usually feels comfortable and stays that way between applications.", "w12": "A stable routine, with fewer flare-ups when the weather changes."}, "odour": {"w2": "Odour control works from the first day for most people.", "w6": "Many people find they need to reapply less often.", "w12": "If you also chose dark marks, tone often looks more even by now."}, "ingrowns": {"w2": "Fewer new red bumps after shaving or waxing.", "w6": "Trapped hairs often surface more easily and redness settles.", "w12": "Many people see far fewer ingrowns. Marks they left may need longer."}, "tan": {"w2": "Skin often looks a little brighter as dull surface cells clear.", "w6": "Many people notice a more even tone. Daily sunscreen helps it hold.", "w12": "Tan lines usually look softer. New sun exposure brings tan back."}, "rough_patches": {"w2": "Patches usually feel softer within the first two weeks.", "w6": "Many people notice smoother, less ashy elbows and knees.", "w12": "Patches tend to stay smooth while you keep moisturising."}, "razor_burn": {"w2": "Redness after shaving usually calms within days.", "w6": "Fewer flare-ups, especially with a sharp blade and shaving with the hair.", "w12": "Most people get through shaving with little or no burn."}, "oiliness": {"w2": "Skin often feels less greasy by the end of the day.", "w6": "Many people notice fewer clogged pores and blackheads.", "w12": "A steady balance. Stopping completely can bring congestion back."}}, "wash_off_note": "Wash-off products alone rarely fade dark marks or bumps. They touch the skin for about a minute; the leave-on does most of the work.", "scent_pairing_notes": ["Wearing perfume most days? The unscented roll-on avoids two scents competing.", "Don't layer a scented roll-on under a strong perfume. Spray perfume on clothes or pulse points instead.", "Scent fading is not protection fading. The acids keep working on odour after the scent has gone.", "If you need a fresh scent later in the day, reapply on clean, dry skin rather than on top of sweat."], "parser": {"areas": {"back": ["back", "spine", "bacne"], "shoulders": ["shoulder"], "arms": ["arm", "elbow", "bicep", "tricep"], "underarms": ["underarm", "armpit", "under arm", "pits"], "torso": ["chest", "stomach", "belly", "torso", "tummy"], "legs": ["leg", "thigh", "knee", "shin", "calf", "calves"], "bikini": ["bikini", "groin", "pubic", "intimate", "private"]}, "concerns": {"bumps": ["bump", "rough", "strawberry", "chicken skin", "keratosis", "texture", "gooseflesh"], "dark_marks": ["dark mark", "dark spot", "pigment", "marks", "discolou", "discolor", "uneven tone", "darkening", "dark"], "dryness": ["dry", "flak", "tight", "itchy", "scaly", "peel"], "odour": ["odour", "odor", "smell", "sweat", "stink"], "ingrowns": ["ingrown", "razor", "shav", "wax", "in-grown"], "breakouts": ["acne", "breakout", "pimple", "zit", "blemish", "whitehead", "blackhead"], "tan": ["tan", "dull"], "rough_patches": ["elbow", "knee", "rough patch", "ashy"], "razor_burn": ["razor burn", "razor rash", "after shaving"], "oiliness": ["oily", "greasy", "congest", "blackhead"]}, "sensitivity": {"high": ["sensitive", "sting", "burn", "react", "red easily", "irritat", "eczema"], "low": ["tough skin", "oily", "never react", "resilient"]}, "perfume": ["perfume", "fragrance", "cologne", "scent"]}, "primary_kind": {"breakouts": "wash", "bumps": "wash", "dark_marks": "leave", "dryness": "leave", "odour": "roll-on", "ingrowns": "leave", "tan": "leave", "rough_patches": "leave", "razor_burn": "leave", "oiliness": "wash"}};
+// Pure logic for SkinSense. No DOM, no network: every function takes data in and returns data out,
+// so it runs the same in the browser and under `node --test`.
+
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const TIERS = ["gentle", "medium", "strong"];
+const PATTERNS = { 1: [2], 2: [1, 4], 3: [0, 2, 4], 4: [0, 2, 4, 6], 5: [0, 1, 3, 4, 5], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 4, 5, 6] };
+
+const tierRank = (t) => TIERS.indexOf(t);
+const tierCap = (sensitivity, rules) => rules.sensitivity_cap[sensitivity] || "medium";
+const byId = (catalog) => new Map(catalog.products.map((p) => [p.id, p]));
+const areaInfo = (areaId, rules) => rules.areas.find((a) => a.id === areaId);
+const concernLabel = (id, rules) => rules.concerns.find((c) => c.id === id)?.label || id;
+const isIntimate = (areaId, rules) => !!areaInfo(areaId, rules)?.intimate;
+const isLeaveOn = (p) => !p.rinse_off && p.type !== "roll-on";
+const isActiveWash = (p) => p.rinse_off && (p.exfoliant || p.strength_tier !== "gentle");
+const doseMl = (p, rules) => p.dose_ml ?? (p.pumps_per_use || 1) * rules.ml_per_pump;
+
+// T1: fragrance and non-intimate-safe products never go on intimate areas.
+function allowedOnArea(p, areaId, rules) {
+  if (!p.safe_areas.includes(areaId)) return false;
+  if (isIntimate(areaId, rules) && (p.fragrance || !p.intimate_safe)) return false;
+  return true;
+}
+
+function kindMatches(p, kind) {
+  if (kind === "wash") return p.rinse_off;
+  if (kind === "leave") return isLeaveOn(p);
+  if (kind === "roll-on") return p.type === "roll-on";
+  return true;
+}
+
+function rankCandidates(list, concern) {
+  return [...list].sort((a, b) =>
+    tierRank(a.strength_tier) - tierRank(b.strength_tier) ||
+    (b.concerns[0] === concern) - (a.concerns[0] === concern) ||
+    a.fragrance - b.fragrance ||
+    (a.type === "scrub") - (b.type === "scrub"));
+}
+
+// T5: pick the lowest strength tier that is effective for the concern and allowed by sensitivity.
+function selectProduct({ area, concern, sensitivity, catalog, rules, exclude = [] }) {
+  const cap = tierRank(tierCap(sensitivity, rules));
+  const minEff = tierRank(rules.min_effective_tier[concern] || "gentle");
+  const kind = rules.primary_kind?.[concern];
+  const usable = (p) => p.concerns.includes(concern) && allowedOnArea(p, area, rules) && !exclude.includes(p.id);
+  const all = catalog.products.filter(usable);
+  let pool = all.filter((p) => kindMatches(p, kind));
+  if (!pool.length) pool = all;
+  const withinCap = pool.filter((p) => tierRank(p.strength_tier) <= cap && (p.max_uses_per_week?.[sensitivity] ?? 1) > 0);
+  if (!withinCap.length) return { product: null, reason: "No product in the catalog is safe for this area at your sensitivity." };
+  const effective = rankCandidates(withinCap.filter((p) => tierRank(p.strength_tier) >= minEff), concern);
+  let product, belowEffective = false;
+  if (effective.length) product = effective[0];
+  else {
+    belowEffective = true;
+    const best = Math.max(...withinCap.map((p) => tierRank(p.strength_tier)));
+    product = rankCandidates(withinCap.filter((p) => tierRank(p.strength_tier) === best), concern)[0];
+  }
+  const rank = tierRank(product.strength_tier);
+  const stronger = rankCandidates(pool.filter((p) => tierRank(p.strength_tier) > rank), concern)[0] || null;
+  const weaker = rankCandidates(pool.filter((p) => tierRank(p.strength_tier) < rank), concern).reverse()[0] || null;
+  const options = pool.filter((p) => p.id !== product.id && p.strength_tier === product.strength_tier && p.type === product.type);
+  const sel = { product, tier: product.strength_tier, cap: TIERS[cap], belowEffective, stronger, weaker, options };
+  sel.reason = explainTier(sel, concern, sensitivity, rules);
+  return sel;
+}
+
+function explainTier(sel, concern, sensitivity, rules) {
+  const T = sel.tier[0].toUpperCase() + sel.tier.slice(1);
+  const c = concernLabel(concern, rules).toLowerCase();
+  if (sel.belowEffective) {
+    return `${T} strength, because ${sensitivity} sensitivity caps strength at ${sel.cap}.` +
+      (sel.stronger ? ` ${sel.stronger.name} works faster on ${c} but is more likely to sting.` : "");
+  }
+  let s = `${T} strength: the gentlest option that works well on ${c}.`;
+  if (sel.weaker) s += ` ${sel.weaker.name} is milder but often too weak for this.`;
+  if (sel.stronger) {
+    s += tierRank(sel.stronger.strength_tier) > tierRank(sel.cap)
+      ? ` Stronger options are above your ${sensitivity} sensitivity setting.`
+      : ` ${sel.stronger.name} is stronger than you need to start.`;
+  }
+  return s;
+}
+
+// T3: frequency per sensitivity, capped for dry or highly sensitive skin.
+function usesPerWeek(p, sensitivity, areaConcerns, rules) {
+  let n = p.max_uses_per_week?.[sensitivity] ?? 3;
+  const cap = rules.rules.find((r) => r.id === "wash_cap_dry_or_sensitive")?.max_active_wash_uses ?? 3;
+  if (isActiveWash(p) && (sensitivity === "high" || areaConcerns.includes("dryness"))) n = Math.min(n, cap);
+  return Math.max(0, Math.min(7, n));
+}
+
+// T3/T4: a leave-on to pair with a rinse-off product. Never another exfoliant.
+function pickLeaveOn({ area, concern, sensitivity, catalog, rules, pairType, exclude = [] }) {
+  const cap = tierRank(tierCap(sensitivity, rules));
+  const list = catalog.products.filter((p) =>
+    isLeaveOn(p) && !p.exfoliant && allowedOnArea(p, area, rules) && !exclude.includes(p.id) &&
+    tierRank(p.strength_tier) <= cap && (p.concerns.includes(concern) || p.concerns.includes("dryness")));
+  list.sort((a, b) =>
+    b.concerns.includes(concern) - a.concerns.includes(concern) ||
+    (b.type === pairType) - (a.type === pairType) ||
+    tierRank(a.strength_tier) - tierRank(b.strength_tier));
+  return list[0] || null;
+}
+
+function pairWhy(concern) {
+  if (concern === "dark_marks" || concern === "bumps")
+    return "Keeps working for hours after the shower. A wash touches your skin for about a minute.";
+  return "Puts back the moisture that active washes take out, so skin doesn't tighten or flake.";
+}
+
+// Spread n uses across the week, avoiding blocked days (same-area exfoliants).
+function spreadDays(n, blocked = []) {
+  if (n <= 0) return [];
+  const base = PATTERNS[Math.min(n, 7)];
+  for (let off = 0; off < 7; off++) {
+    const days = base.map((d) => (d + off) % 7).sort((a, b) => a - b);
+    if (days.every((d) => !blocked.includes(d))) return days;
+  }
+  const free = [0, 1, 2, 3, 4, 5, 6].filter((d) => !blocked.includes(d));
+  if (free.length <= n) return free;
+  const step = free.length / n;
+  return Array.from({ length: n }, (_, i) => free[Math.floor(i * step)]);
+}
+
+function addDays(date, days) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  d.setDate(d.getDate() + Math.round(days));
+  return d;
+}
+
+// T4: bottle lifetime and run-out date.
+function bottleLife(p, uses, rules, start = new Date()) {
+  const dose = doseMl(p, rules);
+  const totalUses = p.size_ml / dose;
+  const weeks = uses > 0 ? totalUses / uses : Infinity;
+  return {
+    doseMl: dose,
+    totalUses: Math.floor(totalUses),
+    weeks: Math.round(weeks * 10) / 10,
+    weeksAtDaily: Math.round((totalUses / 7) * 10) / 10,
+    runOut: Number.isFinite(weeks) ? addDays(start, weeks * 7) : null,
+  };
+}
+
+function itemWarnings(p, area, rules) {
+  const w = [];
+  if (p.fragrance) w.push(`Contains fragrance. Keep it off the bikini line and broken skin.`);
+  if (p.id.includes("peroxide") || /peroxide/i.test(p.active)) w.push("Can bleach towels and fabric. Use a white towel.");
+  if (p.strength_tier === "strong") w.push("Strong product. Patch test on a small area first.");
+  if (p.exfoliant && area === "underarms") w.push("Skip it for a day after shaving or waxing.");
+  return w;
+}
+
+function buildRoutine(profile, catalog, rules, start = new Date()) {
+  const sens = profile.sensitivity || "medium";
+  const entries = [];
+  for (const a of profile.areas || []) {
+    const concerns = (a.concerns || []).filter((c) => (rules.area_concerns[a.area] || []).includes(c));
+    if (!concerns.length) continue;
+    const items = [];
+    const notes = [];
+    const push = (product, role, concern, extra = {}) => {
+      const found = items.find((i) => i.product.id === product.id);
+      if (found) { if (!found.concerns.includes(concern)) found.concerns.push(concern); return found; }
+      const it = { product, role, concerns: [concern], ...extra };
+      items.push(it);
+      return it;
+    };
+    if (isIntimate(a.area, rules)) {
+      const base = catalog.products.find((p) => p.type === "wash" && p.intimate_safe && !p.fragrance);
+      if (base) push(base, "base", concerns[0], { why: "Use this here instead of your regular body wash: no fragrance and pH-balanced." });
+    }
+    const kindOrder = { wash: 0, "roll-on": 1, leave: 2 };
+    const ordered = [...concerns].sort((x, y) =>
+      (kindOrder[rules.primary_kind?.[x]] ?? 3) - (kindOrder[rules.primary_kind?.[y]] ?? 3) || (x === "dryness") - (y === "dryness"));
+    for (const c of ordered) {
+      const covering = items.find((i) => i.role !== "base" && isLeaveOn(i.product) && i.product.concerns.includes(c));
+      if (covering && rules.primary_kind?.[c] === "leave") { if (!covering.concerns.includes(c)) covering.concerns.push(c); continue; }
+      const sel = selectProduct({ area: a.area, concern: c, sensitivity: sens, catalog, rules });
+      if (!sel.product) { notes.push(`${concernLabel(c, rules)}: ${sel.reason}`); continue; }
+      const it = push(sel.product, "primary", c, { tierReason: sel.reason, options: sel.options });
+      if (sel.product.rinse_off && sel.product.pair_with) {
+        const existing = items.find((i) => i.role !== "base" && isLeaveOn(i.product) && !i.product.exfoliant);
+        const leave = existing ? existing.product : pickLeaveOn({ area: a.area, concern: c, sensitivity: sens, catalog, rules, pairType: sel.product.pair_with });
+        if (leave) push(leave, "pair", c, { why: pairWhy(c), pairedWith: it.product.id });
+        else notes.push(`No leave-on in the catalog fits ${areaInfo(a.area, rules).label.toLowerCase()} at your sensitivity.`);
+      }
+    }
+    for (const it of items) {
+      it.usesPerWeek = usesPerWeek(it.product, sens, concerns, rules);
+      it.warnings = itemWarnings(it.product, a.area, rules);
+    }
+    // T3: never two exfoliants on the same area on the same day.
+    const taken = [];
+    const exfo = items.filter((i) => i.product.exfoliant).sort((x, y) => y.usesPerWeek - x.usesPerWeek);
+    for (const it of exfo) {
+      it.days = spreadDays(it.usesPerWeek, taken);
+      if (it.days.length < it.usesPerWeek) {
+        notes.push(`${it.product.name} reduced to ${it.days.length} times a week so it never shares a day with another exfoliant here.`);
+        it.usesPerWeek = it.days.length;
+      }
+      taken.push(...it.days);
+    }
+    for (const it of items) if (!it.product.exfoliant) it.days = spreadDays(it.usesPerWeek, []);
+    for (const it of items) it.bottle = bottleLife(it.product, it.usesPerWeek, rules, start);
+    const hasRinseOff = items.some((i) => i.product.rinse_off && i.role !== "base");
+    entries.push({
+      area: a.area,
+      concerns,
+      notes,
+      items,
+      timelines: concerns.map((c) => ({ concern: c, ...rules.timelines[c] })),
+      washOffNote: hasRinseOff && concerns.some((c) => ["dark_marks", "bumps", "tan", "rough_patches"].includes(c)) ? rules.wash_off_note : null,
+      scentNotes: a.area === "underarms" && concerns.includes("odour") ? rules.scent_pairing_notes : null,
+    });
+  }
+  return { createdAt: start.getTime(), sensitivity: sens, entries };
+}
+
+// Deterministic, offline profile parser.
+function parseDescription(text, rules) {
+  const t = ` ${String(text || "").toLowerCase()} `;
+  const has = (words, s) => words.some((w) => s.includes(w));
+  const clauses = t.split(/[.;,!?\n]| and | but | also | plus /).map((s) => ` ${s.trim()} `).filter((s) => s.trim());
+  const P = rules.parser;
+  const result = new Map();
+  let lastAreas = [];
+  let lastConcerns = [];
+  const unassigned = new Set();
+  for (const cl of clauses) {
+    const areas = Object.keys(P.areas).filter((a) => has(P.areas[a], cl));
+    const concerns = Object.keys(P.concerns).filter((c) => has(P.concerns[c], cl));
+    const useAreas = areas.length ? areas : lastAreas;
+    const useConcerns = concerns.length ? concerns : areas.length ? lastConcerns : [];
+    if (useConcerns.length && !useAreas.length) useConcerns.forEach((c) => unassigned.add(c));
+    for (const a of useAreas) for (const c of useConcerns) {
+      if (!(rules.area_concerns[a] || []).includes(c)) continue;
+      if (!result.has(a)) result.set(a, new Set());
+      result.get(a).add(c);
+    }
+    if (areas.length) lastAreas = areas;
+    if (concerns.length) lastConcerns = concerns;
+  }
+  let sensitivity = null;
+  if (has(P.sensitivity.high, t)) sensitivity = "high";
+  else if (has(P.sensitivity.low, t)) sensitivity = "low";
+  const perfume = has(P.perfume, t);
+  const areas = [...result].map(([area, set]) => ({ area, concerns: [...set], notes: perfume && area === "underarms" ? "wears perfume" : "" }));
+  for (const a of areas) a.concerns.forEach((c) => unassigned.delete(c));
+  return { areas, sensitivity, perfume, unassigned: [...unassigned] };
+}
+
+// Optional Claude layer: the prompt asks for enums only, never products.
+function claudePrompt(text, rules) {
+  const areas = rules.areas.map((a) => a.id).join(", ");
+  const concerns = rules.concerns.map((c) => c.id).join(", ");
+  return `Convert the description into a skin profile. Return JSON only, no prose, no code fences.
+Schema: {"areas":[{"area":<one of: ${areas}>,"concerns":[<any of: ${concerns}>]}],"sensitivity":<"low"|"medium"|"high"|null>}
+Rules: use only the listed values. Do not name, suggest or invent any product. If unsure, leave it out.
+Description: ${JSON.stringify(String(text).slice(0, 1000))}`;
+}
+
+function collectProductRefs(node, out = []) {
+  if (Array.isArray(node)) node.forEach((n) => collectProductRefs(n, out));
+  else if (node && typeof node === "object") {
+    for (const [k, v] of Object.entries(node)) {
+      if (/product|sku|item|^id$|_id$/i.test(k)) {
+        if (typeof v === "string") out.push(v);
+        else if (Array.isArray(v)) v.forEach((x) => out.push(typeof x === "string" ? x : x?.id ?? JSON.stringify(x)));
+        else if (v && typeof v === "object") out.push(v.id ?? JSON.stringify(v));
+      }
+      collectProductRefs(v, out);
+    }
+  }
+  return out;
+}
+
+// Guard: reject anything outside the enums, and any product id not in the catalog.
+function validateClaudeProfile(raw, rules, catalog) {
+  let obj = raw;
+  if (typeof raw === "string") {
+    const s = raw.trim().replace(/^```(?:json)?\s*/i, "").replace(/```$/, "").trim();
+    try { obj = JSON.parse(s); } catch { return { ok: false, reason: "not_json" }; }
+  }
+  if (!obj || typeof obj !== "object" || !Array.isArray(obj.areas)) return { ok: false, reason: "bad_shape" };
+  const ids = byId(catalog);
+  const refs = collectProductRefs(obj);
+  if (refs.some((r) => !ids.has(r))) return { ok: false, reason: "unknown_product_id" };
+  const areaIds = new Set(rules.areas.map((a) => a.id));
+  const concernIds = new Set(rules.concerns.map((c) => c.id));
+  const areas = [];
+  for (const a of obj.areas) {
+    if (!a || !areaIds.has(a.area) || !Array.isArray(a.concerns)) return { ok: false, reason: "bad_area" };
+    if (a.concerns.some((c) => !concernIds.has(c))) return { ok: false, reason: "bad_concern" };
+    const allowed = a.concerns.filter((c) => rules.area_concerns[a.area].includes(c));
+    if (allowed.length) areas.push({ area: a.area, concerns: [...new Set(allowed)], notes: "" });
+  }
+  const s = obj.sensitivity;
+  if (s != null && !["low", "medium", "high"].includes(s)) return { ok: false, reason: "bad_sensitivity" };
+  return { ok: true, profile: { areas, sensitivity: s ?? null } };
+}
+
+// Smart Cart: clashes with severity and a one-line fix (T1, T5).
+function detectClashes(cart, catalog, rules, sensitivity = "medium") {
+  const ids = byId(catalog);
+  const lines = cart.map((l) => ({ ...l, p: ids.get(l.id) })).filter((l) => l.p);
+  const out = [];
+  const areas = [...new Set(lines.map((l) => l.area).filter(Boolean))];
+  for (const area of areas) {
+    const exWashes = [...new Map(lines.filter((l) => l.area === area && l.p.type === "wash" && l.p.exfoliant).map((l) => [l.p.id, l.p])).values()];
+    if (exWashes.length >= 2) out.push({
+      severity: "high", code: "two_exfoliating_washes", ids: exWashes.map((p) => p.id), area,
+      title: `Two exfoliating washes on ${areaInfo(area, rules)?.label.toLowerCase()}`,
+      fix: "Keep one for this area, and use a gentle wash on the other days.",
+    });
+  }
+  for (const area of areas) {
+    const here = lines.filter((l) => l.area === area);
+    const ex = here.filter((l) => l.p.exfoliant);
+    const strong = here.filter((l) => l.p.strength_tier === "strong");
+    const pair = ex.flatMap((e) => strong.filter((s) => s.p.id !== e.p.id).map((s) => [e.p, s.p]));
+    if (pair.length) out.push({
+      severity: "medium", code: "exfoliant_plus_strong", ids: [pair[0][0].id, pair[0][1].id], area,
+      title: `Exfoliant and strong active on ${areaInfo(area, rules)?.label.toLowerCase()}`,
+      fix: "Alternate them on different days, and add a leave-on cream.",
+    });
+    if (isIntimate(area, rules)) {
+      for (const l of here) {
+        if (l.p.fragrance) out.push({
+          severity: "high", code: "fragrance_intimate", ids: [l.p.id], area,
+          title: `${l.p.name} has fragrance`,
+          fix: "Not for the bikini line. Swap for the fragrance-free, pH-balanced wash.",
+          swapTo: catalog.products.find((p) => p.type === "wash" && p.intimate_safe && !p.fragrance)?.id,
+        });
+        else if (!l.p.intimate_safe) out.push({
+          severity: "medium", code: "not_intimate_safe", ids: [l.p.id], area,
+          title: `${l.p.name} isn't made for the bikini line`,
+          fix: "Use it elsewhere, and pick an intimate-safe product for this area.",
+        });
+      }
+    }
+  }
+  const cap = tierRank(tierCap(sensitivity, rules));
+  for (const p of new Map(lines.map((l) => [l.p.id, l.p])).values()) {
+    if (tierRank(p.strength_tier) > cap) out.push({
+      severity: "medium", code: "above_sensitivity", ids: [p.id],
+      title: `${p.name} is stronger than your ${sensitivity} sensitivity setting`,
+      fix: "Choose a gentler option, or patch test for a week first.",
+    });
+  }
+  const order = { high: 0, medium: 1, low: 2 };
+  return out.sort((a, b) => order[a.severity] - order[b.severity]);
+}
+
+function cartAdvice(cart, catalog, rules, sensitivity = "medium") {
+  const ids = byId(catalog);
+  const lines = cart.map((l) => ({ ...l, p: ids.get(l.id) })).filter((l) => l.p);
+  const tips = [];
+  const exRinse = lines.filter((l) => l.p.rinse_off && l.p.exfoliant);
+  const hasLeave = lines.some((l) => isLeaveOn(l.p));
+  if (exRinse.length && !hasLeave) {
+    const l = exRinse[0];
+    const area = l.area || l.p.safe_areas[0];
+    const leave = pickLeaveOn({ area, concern: l.p.concerns[0], sensitivity, catalog, rules, pairType: l.p.pair_with });
+    tips.push({ kind: "pair", addId: leave?.id, text: `${l.p.name} rinses off in a minute. Add a leave-on so the results last.` });
+  }
+  for (const l of lines) {
+    if (l.p.type === "wash" && l.p.lather === "low") {
+      const b = bottleLife(l.p, 7, rules);
+      if (b.weeksAtDaily < 5) tips.push({
+        kind: "value", id: l.p.id,
+        text: `${l.p.name} is low-lather: about ${b.weeksAtDaily} weeks at daily use (${l.p.pumps_per_use} pumps a shower). A loofah lets fewer pumps go further.`,
+      });
+    }
+  }
+  return tips;
+}
+
+// Routine Coach (T3).
+function coachAdvice(checkins, routine, catalog, rules) {
+  const C = rules.coach;
+  const list = [...checkins].sort((a, b) => a.date - b.date);
+  const last = list[list.length - 1];
+  const res = { messages: [], adjustments: [], additions: [], pause: false };
+  if (!last || !routine) return res;
+  const items = routine.entries.flatMap((e) => e.items.map((i) => ({ area: e.area, it: i })));
+  const worse2 = list.length >= C.worse_weeks_to_pause && list.slice(-C.worse_weeks_to_pause).every((c) => c.progress === "worse");
+  if (worse2) {
+    res.pause = true;
+    res.messages.push({ level: "danger", text: "Worse two check-ins in a row. Pause all active products (acids, peroxide, scrubs) and keep only a gentle wash and a plain moisturiser. If it isn't settling within a week, or it's painful, see a dermatologist." });
+    return res;
+  }
+  if (last.tightness === "alot" || last.flaking === "alot") {
+    const heavy = items.filter(({ it }) => isActiveWash(it.product) && it.usesPerWeek > C.high_irritation_wash_limit);
+    for (const { area, it } of heavy) res.adjustments.push({ area, id: it.product.id, from: it.usesPerWeek, to: C.cut_back_to });
+    for (const e of routine.entries) {
+      const hasActive = e.items.some((i) => isActiveWash(i.product));
+      const hasCream = e.items.some((i) => /urea|ceramide/i.test(i.product.active));
+      if (hasActive && !hasCream) {
+        const cream = catalog.products.find((p) => /urea|ceramide/i.test(p.active) && isLeaveOn(p) && allowedOnArea(p, e.area, rules));
+        if (cream) res.additions.push({ area: e.area, id: cream.id });
+      }
+    }
+    res.messages.push({
+      level: "warn",
+      text: heavy.length
+        ? `Your skin barrier is under strain. Cut active washes to 2 or 3 times a week and use a urea or ceramide cream straight after showering.`
+        : `Your washes are already at 3 or fewer a week. Try 2, and apply the cream on damp skin straight after showering.`,
+    });
+  } else if (last.tightness === "some" || last.flaking === "some") {
+    res.messages.push({ level: "info", text: "A little tightness is common. Apply your cream within three minutes of showering, while skin is still damp." });
+  }
+  if (last.progress === "worse") res.messages.push({ level: "warn", text: "Worse this week. Keep the plan gentle and check in again next week. If it's painful or spreading, see a dermatologist." });
+  else if (last.progress === "same") res.messages.push({ level: "info", text: "No change yet is normal in the first few weeks. Bumps and breakouts usually shift around weeks 6 to 8; marks take longer." });
+  else if (last.progress === "better") res.messages.push({ level: "ok", text: "Good progress. Keep the same pace; using products more often won't make results come faster." });
+  return res;
+}
+
+function applyCoach(routine, advice, catalog, rules) {
+  const ids = byId(catalog);
+  const r = structuredClone(routine);
+  for (const e of r.entries) {
+    for (const it of e.items) it.product = ids.get(it.product.id) || it.product;
+    for (const adj of advice.adjustments.filter((a) => a.area === e.area)) {
+      const it = e.items.find((i) => i.product.id === adj.id);
+      if (it) { it.previousUses = it.usesPerWeek; it.usesPerWeek = adj.to; it.adjusted = true; }
+    }
+    for (const add of advice.additions.filter((a) => a.area === e.area)) {
+      if (!e.items.some((i) => i.product.id === add.id)) {
+        const p = ids.get(add.id);
+        e.items.push({ product: p, role: "pair", concerns: [e.concerns[0]], why: pairWhy("dryness"), usesPerWeek: 7, warnings: [], added: true });
+      }
+    }
+    if (advice.pause) for (const it of e.items) if (it.product.exfoliant || it.product.strength_tier !== "gentle") it.paused = true;
+    const taken = [];
+    for (const it of e.items.filter((i) => i.product.exfoliant && !i.paused).sort((x, y) => y.usesPerWeek - x.usesPerWeek)) {
+      it.days = spreadDays(it.usesPerWeek, taken); taken.push(...it.days);
+    }
+    for (const it of e.items) {
+      if (it.paused) it.days = [];
+      else if (!it.product.exfoliant) it.days = spreadDays(it.usesPerWeek, []);
+      it.bottle = bottleLife(it.product, it.paused ? 0 : it.usesPerWeek, rules, new Date(r.createdAt));
+    }
+  }
+  return r;
+}
+
+// Reorder reminders as an .ics calendar file.
+const ymd = (d) => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+function makeICS(events, now = new Date()) {
+  const esc = (s) => String(s).replace(/[\\;,]/g, (m) => "\\" + m).replace(/\n/g, "\\n");
+  const stamp = `${ymd(now)}T000000Z`;
+  const body = events.map((e, i) => [
+    "BEGIN:VEVENT",
+    `UID:skinsense-${ymd(e.date)}-${i}-${String(e.title).length}@skinsense.local`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${ymd(e.date)}`,
+    `DTEND;VALUE=DATE:${ymd(addDays(e.date, 1))}`,
+    `SUMMARY:${esc(e.title)}`,
+    `DESCRIPTION:${esc(e.description || "")}`,
+    "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT9H", `DESCRIPTION:${esc(e.title)}`, "END:VALARM",
+    "END:VEVENT",
+  ].join("\r\n"));
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//SkinSense//Reorder reminders//EN", "CALSCALE:GREGORIAN", ...body, "END:VCALENDAR"].join("\r\n") + "\r\n";
+}
+
+function reorderList(routine, rules) {
+  const seen = new Map();
+  for (const e of routine.entries) for (const it of e.items) {
+    if (it.paused || !it.usesPerWeek) continue;
+    const prev = seen.get(it.product.id);
+    const uses = (prev?.uses || 0) + it.usesPerWeek;
+    seen.set(it.product.id, { product: it.product, uses, areas: [...(prev?.areas || []), e.area] });
+  }
+  const start = new Date(routine.createdAt);
+  return [...seen.values()].map((x) => {
+    const b = bottleLife(x.product, x.uses, rules, start);
+    return { ...x, bottle: b, remindOn: b.runOut ? addDays(b.runOut, -rules.coach.reminder_days_before) : null };
+  }).sort((a, b) => (a.bottle.runOut || Infinity) - (b.bottle.runOut || Infinity));
+}
+
+const L = { DAYS, tierRank, tierCap, byId, areaInfo, concernLabel, isIntimate, isLeaveOn, isActiveWash, doseMl, allowedOnArea, selectProduct, explainTier, usesPerWeek, pickLeaveOn, pairWhy, spreadDays, addDays, bottleLife, buildRoutine, parseDescription, claudePrompt, validateClaudeProfile, detectClashes, cartAdvice, coachAdvice, applyCoach, makeICS, reorderList };
+// Browser services: local storage, device-only photo store, file saving, and the optional Claude layer.
+// Nothing here sends data anywhere except the Claude layer, and only when the person turns it on.
+
+const store = {
+  get(key, fallback) {
+    try { const v = localStorage.getItem("skinsense:" + key); return v == null ? fallback : JSON.parse(v); }
+    catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem("skinsense:" + key, JSON.stringify(value)); return true; }
+    catch { return false; }
+  },
+  remove(key) { try { localStorage.removeItem("skinsense:" + key); } catch { /* storage unavailable */ } },
+};
+
+// Photos live in IndexedDB on this device only. Falls back to memory if IndexedDB is blocked.
+const memPhotos = new Map();
+let dbPromise = null;
+function openDb() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve) => {
+    try {
+      const req = indexedDB.open("skinsense", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("photos", { keyPath: "id" });
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve(null);
+      req.onblocked = () => resolve(null);
+    } catch { resolve(null); }
+  });
+  return dbPromise;
+}
+function tx(db, mode, fn) {
+  return new Promise((resolve, reject) => {
+    const t = db.transaction("photos", mode);
+    const out = fn(t.objectStore("photos"));
+    t.oncomplete = () => resolve(out.result ?? out);
+    t.onerror = () => reject(t.error);
+  });
+}
+const photos = {
+  async persistent() { return !!(await openDb()); },
+  async add(area, blob) {
+    const rec = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`, area, date: Date.now(), blob };
+    const db = await openDb();
+    if (!db) { memPhotos.set(rec.id, rec); return rec; }
+    try { await tx(db, "readwrite", (s) => s.put(rec)); } catch { memPhotos.set(rec.id, rec); }
+    return rec;
+  },
+  async list(area) {
+    const db = await openDb();
+    let all = [...memPhotos.values()];
+    if (db) { try { all = all.concat(await tx(db, "readonly", (s) => s.getAll())); } catch { /* keep memory copy */ } }
+    return all.filter((p) => !area || p.area === area).sort((a, b) => a.date - b.date);
+  },
+  async remove(id) {
+    memPhotos.delete(id);
+    const db = await openDb();
+    if (db) { try { await tx(db, "readwrite", (s) => s.delete(id)); } catch { /* ignore */ } }
+  },
+};
+
+// Save a generated file. Inside a Claude artifact we must use the downloads capability; elsewhere a normal link.
+async function saveFile(filename, data) {
+  if (window.claude && typeof window.claude.use === "function") {
+    const dl = await window.claude.use("downloads").catch(() => null);
+    if (dl) {
+      try { await dl.save({ filename, data }); return { ok: true }; }
+      catch (e) { return { ok: false, code: e?.code || "unavailable" }; }
+    }
+    return { ok: false, code: "unavailable" };
+  }
+  try {
+    const blob = data instanceof Blob ? data : new Blob([data], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    return { ok: true };
+  } catch { return { ok: false, code: "unavailable" }; }
+}
+
+// Optional Claude layer. Three modes:
+//  page  – when this app runs inside a Claude artifact, the host can ask Claude (no key needed)
+//  key   – a key the person pastes; held in memory only, never stored
+//  proxy – a URL of their own proxy that accepts {prompt} and returns {text}
+async function pageClaude() {
+  if (!window.claude || typeof window.claude.use !== "function") return null;
+  try { return await window.claude.use("sample"); } catch { return null; }
+}
+
+async function askClaude(prompt, cfg) {
+  if (cfg.mode === "page") {
+    const sample = await pageClaude();
+    if (!sample) throw new Error("Claude isn't available in this view.");
+    const r = await sample(prompt, { modelTier: "quick" });
+    return r.text;
+  }
+  if (cfg.mode === "key") {
+    if (!cfg.key) throw new Error("Add an API key first.");
+    const res = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-api-key": cfg.key,
+        "anthropic-version": "2023-06-01",
+        "anthropic-dangerous-direct-browser-access": "true",
+      },
+      body: JSON.stringify({ model: cfg.model || "claude-haiku-5-5", max_tokens: 400, messages: [{ role: "user", content: prompt }] }),
+    });
+    if (!res.ok) throw new Error(`Claude returned ${res.status}.`);
+    const j = await res.json();
+    return (j.content || []).map((c) => c.text || "").join("");
+  }
+  if (cfg.mode === "proxy") {
+    if (!/^https:\/\//.test(cfg.proxy || "")) throw new Error("Proxy URL must start with https://");
+    const res = await fetch(cfg.proxy, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ prompt }) });
+    if (!res.ok) throw new Error(`Proxy returned ${res.status}.`);
+    const j = await res.json();
+    return j.text ?? "";
+  }
+  throw new Error("Claude layer is off.");
+}
+
+
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+const $ = (s, r = document) => r.querySelector(s);
+const fmt = (d) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "not set");
+const times = (n) => (n >= 7 ? "Every day" : n === 1 ? "Once a week" : n === 2 ? "Twice a week" : `${n} times a week`);
+const daysTxt = (ds = []) => (ds.length === 7 ? "every day" : ds.length ? ds.map((d) => L.DAYS[d]).join(", ") : "paused");
+const VIEWS = ["map", "coach", "cart"];
+const LV = { none: "none", some: "some", alot: "a lot" };
+const ROLE = { primary: ["Main treatment", ""], pair: ["Pair with", "pair"], base: ["Base wash", "base"] };
+const EXAMPLE = {
+  sensitivity: "medium",
+  areas: [
+    { area: "back", concerns: ["breakouts"], notes: "" },
+    { area: "legs", concerns: ["bumps", "dryness"], notes: "" },
+    { area: "underarms", concerns: ["odour"], notes: "wears perfume" },
+    { area: "bikini", concerns: ["ingrowns"], notes: "" },
+  ],
+};
+
+const S = {
+  catalog: null, rules: null, ids: null, view: "front",
+  profile: store.get("profile", null), isExample: false,
+  overrides: store.get("overrides", { adjustments: [], additions: [], pause: false }),
+  checkins: store.get("checkins", []), advice: store.get("advice", null),
+  cart: store.get("cart", null), reminders: store.get("reminders", {}),
+  parse: { text: "", msg: null, busy: false, err: "" },
+  flash: "", print: false, ci: {}, ciErr: "", checkout: null,
+  photoArea: null, photoList: [], photoMsg: "",
+};
+
+{
+  const areaLabel = (id) => S.rules.areas.find((a) => a.id === id)?.label || id;
+  const cLabel = (id) => L.concernLabel(id, S.rules);
+  const persistProfile = () => { S.isExample = false; S.profile.createdAt ||= Date.now(); store.set("profile", S.profile); };
+
+  function routine() {
+    if (!S.profile?.areas?.length) return null;
+    const base = L.buildRoutine(S.profile, S.catalog, S.rules, new Date(S.profile.createdAt || Date.now()));
+    return L.applyCoach(base, S.overrides, S.catalog, S.rules);
+  }
+
+  // ---------- Body map ----------
+  function figure() {
+    const sel = new Map(S.profile.areas.map((a) => [a.area, a]));
+    const R = (area, shapes) => {
+      const info = S.rules.areas.find((x) => x.id === area);
+      if (!info.views.includes(S.view)) return "";
+      const on = sel.has(area);
+      const n = on ? sel.get(area).concerns.length : 0;
+      const label = `${info.label}${on ? `, selected, ${n} concern${n === 1 ? "" : "s"}` : ", not selected"}`;
+      return `<g class="rg" data-a="area-toggle" data-v="${area}" role="button" tabindex="0" aria-pressed="${on}" aria-label="${esc(label)}"><title>${esc(info.label)}</title>${shapes}</g>`;
+    };
+    const torsoShape = `<rect x="80" y="86" width="80" height="138" rx="22"/>`;
+    return `<svg viewBox="0 0 240 470" role="group" aria-label="Body outline, ${S.view} view. Select areas.">
+      <circle class="deco" cx="120" cy="46" r="26"/><rect class="deco" x="109" y="66" width="22" height="22" rx="6"/>
+      <circle class="deco" cx="62" cy="266" r="11"/><circle class="deco" cx="178" cy="266" r="11"/>
+      <ellipse class="deco" cx="103" cy="447" rx="17" ry="8"/><ellipse class="deco" cx="137" cy="447" rx="17" ry="8"/>
+      ${R("legs", `<rect x="88" y="214" width="30" height="226" rx="15"/><rect x="122" y="214" width="30" height="226" rx="15"/>`)}
+      ${R("torso", torsoShape)}${R("back", torsoShape)}
+      ${R("arms", `<rect x="50" y="100" width="24" height="158" rx="12"/><rect x="166" y="100" width="24" height="158" rx="12"/>`)}
+      ${R("shoulders", `<ellipse cx="84" cy="96" rx="23" ry="14"/><ellipse cx="156" cy="96" rx="23" ry="14"/>`)}
+      ${R("underarms", `<ellipse cx="87" cy="124" rx="8" ry="13"/><ellipse cx="153" cy="124" rx="8" ry="13"/>`)}
+      ${R("bikini", `<path d="M92 204 Q120 218 148 204 L136 244 Q120 252 104 244 Z"/>`)}
+      ${S.view === "back" ? `<path d="M120 96 V214" stroke="var(--fig-line)" stroke-width="1.5" stroke-dasharray="4 5" fill="none" pointer-events="none"/>` : ""}
+    </svg>`;
+  }
+
+  function areaEditors() {
+    const ed = S.profile.areas.map((a) => {
+      const allowed = S.rules.area_concerns[a.area] || [];
+      return `<div class="areaed"><header><h3>${esc(areaLabel(a.area))}</h3>
+        <button class="btn icon quiet" data-a="area-remove" data-v="${a.area}" aria-label="Remove ${esc(areaLabel(a.area))}">Remove</button></header>
+        <div class="chips" role="group" aria-label="Concerns for ${esc(areaLabel(a.area))}">${allowed.map((c) =>
+          `<button class="chip" data-a="concern" data-v="${a.area}|${c}" aria-pressed="${a.concerns.includes(c)}">${esc(cLabel(c))}</button>`).join("")}</div>
+        ${a.concerns.length ? "" : `<p class="err">Pick at least one concern for this area.</p>`}</div>`;
+    }).join("");
+    const rest = S.rules.areas.filter((x) => !S.profile.areas.some((a) => a.area === x.id));
+    return (ed || `<div class="empty"><p>No areas yet. Tap the body map, or add an area below.</p></div>`) +
+      (rest.length ? `<div class="chips" role="group" aria-label="Add an area">${rest.map((x) =>
+        `<button class="chip add" data-a="area-toggle" data-v="${x.id}">+ ${esc(x.label)}</button>`).join("")}</div>` : "");
+  }
+
+  function viewMap() {
+    const r = routine();
+    const sens = S.profile.sensitivity || "medium";
+    const sensHelp = { low: "Your skin rarely reacts. Up to strong products are allowed.", medium: "Sometimes reacts. Strength is capped at medium.", high: "Stings or reddens easily. Only gentle products are used." };
+    return `<section class="hero band"><div class="wrap">
+      <h1>Your body map</h1>
+      <p class="muted" style="margin-top:8px;max-width:60ch">Tap the areas that bother you and pick what's going on from the list. You get one routine per area: the right strength, how often to use it, and what to expect.</p>
+      ${S.isExample ? `<p class="note n-info" style="margin-top:14px;max-width:640px">This is an example profile. <button class="btn icon quiet" data-a="clear">Start my own</button></p>` : ""}
+      <div class="mapgrid">
+        <div class="figbox">
+          <div class="seg" role="group" aria-label="Body view">
+            <button data-a="view" data-v="front" aria-pressed="${S.view === "front"}">Front</button>
+            <button data-a="view" data-v="back" aria-pressed="${S.view === "back"}">Back</button>
+          </div>
+          ${figure()}
+          <p class="small muted">${S.view === "front" ? "Front: shoulders, arms, underarms, chest and stomach, bikini line, legs." : "Back: back, shoulders, arms, legs."} Use Tab and Enter to select.</p>
+        </div>
+        <div class="panel light">
+          <div style="display:grid;gap:12px"><h2>Areas and concerns</h2>${areaEditors()}</div>
+          <div style="display:grid;gap:8px"><h3 id="sens-h">How sensitive is your skin?</h3>
+            <div class="seg" role="group" aria-labelledby="sens-h">${["low", "medium", "high"].map((s) =>
+              `<button data-a="sens" data-v="${s}" aria-pressed="${sens === s}">${s[0].toUpperCase() + s.slice(1)}</button>`).join("")}</div>
+            <p class="small muted">${sensHelp[sens]}</p></div>
+
+        </div>
+      </div></div></section>
+      <section class="band"><div class="wrap" style="display:grid;gap:20px">${r ? (S.print ? printSheet(r) : routineView(r)) :
+        `<div class="empty"><h2>Your routine appears here</h2><p class="muted">Select an area on the body map and pick a concern.</p></div>`}</div></section>`;
+  }
+
+  function weekTable(r) {
+    const rows = r.entries.flatMap((e) => e.items.map((it) => ({ e, it })));
+    return `<div class="scroll"><table class="week"><caption class="sr">Weekly schedule. Coral dots are exfoliants.</caption>
+      <thead><tr><th scope="col">Product and area</th>${L.DAYS.map((d) => `<th scope="col">${d}</th>`).join("")}</tr></thead><tbody>
+      ${rows.map(({ e, it }) => `<tr><th scope="row" style="font-weight:500">${esc(it.product.name)} <span class="muted small">· ${esc(areaLabel(e.area))}</span></th>
+        ${L.DAYS.map((_, i) => `<td>${(it.days || []).includes(i) ? `<span class="dot ${it.product.exfoliant ? "ex" : ""}" role="img" aria-label="Use"></span>` : ""}</td>`).join("")}</tr>`).join("")}
+      </tbody></table></div>`;
+  }
+
+  function itemView(e, it) {
+    const p = it.product;
+    const [roleTxt, roleCls] = ROLE[it.role] || ROLE.primary;
+    const b = it.bottle;
+    return `<div class="item">
+      <div class="row" style="justify-content:space-between"><strong style="font-size:18px">${esc(p.name)}</strong><span class="tag ${roleCls}">${roleTxt}</span></div>
+      <p class="small muted">${esc(p.active)}${p.active_pct ? ` · ${esc(p.active_pct)}%` : ""} · ${esc(p.type)}${p.fragrance ? " · scented" : " · fragrance-free"}</p>
+      <p>${esc(p.what_it_does)}</p>
+      <dl class="dose">
+        <dt>Use</dt><dd>${it.paused ? "<b>Paused by your coach</b>" : `<b>${times(it.usesPerWeek)}</b> · ${daysTxt(it.days)}`}${it.adjusted ? ` <span class="tag">Coach: was ${it.previousUses} a week</span>` : ""}${it.added ? ` <span class="tag">Added by coach</span>` : ""}</dd>
+        ${it.tierReason ? `<dt>Strength</dt><dd>${esc(it.tierReason)}</dd>` : ""}
+        ${it.why ? `<dt>Why</dt><dd>${esc(it.why)}</dd>` : ""}
+        <dt>Bottle</dt><dd>${b && b.runOut ? `About <span class="nowrap">${b.weeks} weeks</span> (${b.totalUses} uses of ${b.doseMl} ml). Runs out around <span class="nowrap">${fmt(b.runOut)}</span>.` : "Not in use."}</dd>
+      </dl>
+      ${(it.warnings || []).map((w) => `<p class="note n-warn">${esc(w)}</p>`).join("")}
+      ${p.fragrance_longevity_note ? `<p class="small"><b>Scent:</b> ${esc(p.fragrance_longevity_note)}</p>` : ""}
+      ${it.options?.length && e.area === "underarms" ? `<p class="small" style="font-weight:700">Same strength, other option</p><div class="opts">${it.options.map((o) =>
+        `<div class="opt"><b>${esc(o.name)}</b><br>${esc(o.fragrance_longevity_note || o.what_it_does)}</div>`).join("")}</div>` : ""}
+    </div>`;
+  }
+
+  function routineView(r) {
+    return `<div class="row" style="justify-content:space-between;align-items:end">
+        <div><h2>Your weekly routine</h2><p class="muted" style="margin-top:6px">Started ${fmt(S.profile.createdAt || Date.now())} · ${esc(r.sensitivity)} sensitivity${S.overrides.adjustments.length || S.overrides.additions.length || S.overrides.pause ? " · adjusted by your coach" : ""}</p></div>
+        <div class="row noprint"><button class="btn primary" data-a="save-routine">Save routine</button><button class="btn quiet" data-a="print-toggle">Print view</button><button class="btn quiet" data-a="save-image">Save as image</button></div>
+      </div>
+      ${S.flash ? `<p class="note n-ok" role="status">${esc(S.flash)}</p>` : ""}
+      ${weekTable(r)}
+      <div class="labels">${r.entries.map((e) => `<article class="area" aria-label="${esc(areaLabel(e.area))} routine">
+        <header><h3>${esc(areaLabel(e.area))}</h3><span>${esc(e.concerns.map(cLabel).join(" · "))}</span></header>
+        ${e.items.map((it) => itemView(e, it)).join("")}
+        ${e.washOffNote ? `<div class="item"><p class="note n-warn">${esc(e.washOffNote)}</p></div>` : ""}
+        ${e.scentNotes ? `<div class="item"><p style="font-weight:700">Scent pairing</p><ul style="margin:0;padding-left:20px">${e.scentNotes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul></div>` : ""}
+        ${e.notes.map((n) => `<div class="item"><p class="note n-info">${esc(n)}</p></div>`).join("")}
+        ${e.timelines.map((t) => `<div class="tl" aria-label="What to expect for ${esc(cLabel(t.concern))}">
+          <div><b>${esc(cLabel(t.concern))}: week 2</b>${esc(t.w2)}</div><div><b>Week 6</b>${esc(t.w6)}</div><div><b>Week 12</b>${esc(t.w12)}</div></div>`).join("")}
+      </article>`).join("")}</div>`;
+  }
+
+  function printSheet(r) {
+    return `<div class="row noprint"><button class="btn primary" data-a="print-now">Print</button><button class="btn quiet" data-a="print-toggle">Back to routine</button></div>
+      ${S.flash ? `<p class="note n-info noprint" role="status">${esc(S.flash)}</p>` : ""}
+      <div class="sheet"><h2>SkinSense weekly routine</h2><p>Started ${fmt(S.profile.createdAt || Date.now())} · ${esc(r.sensitivity)} sensitivity</p>
+      ${r.entries.map((e) => `<div><h3>${esc(areaLabel(e.area))}: ${esc(e.concerns.map(cLabel).join(", ").toLowerCase())}</h3>
+        <ul>${e.items.map((it) => `<li><b>${esc(it.product.name)}</b> (${esc(it.product.active_pct)}% ${esc(it.product.active)}): ${it.paused ? "paused" : `${times(it.usesPerWeek).toLowerCase()}, ${daysTxt(it.days)}`}</li>`).join("")}</ul>
+        ${e.washOffNote ? `<p>${esc(e.washOffNote)}</p>` : ""}</div>`).join("")}
+      <p style="font-size:13px">Not medical advice. If your skin is painful, severe or getting worse, see a dermatologist.</p></div>`;
+  }
+
+  function wrapText(ctx, text, maxW) {
+    const words = String(text).split(" "), lines = [];
+    let line = "";
+    for (const w of words) { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  async function saveImage(r) {
+    const W = 1080, pad = 64, c = document.createElement("canvas"), ctx = c.getContext("2d");
+    const font = (s, w = 400) => `${w} ${s}px "Schibsted Grotesk", system-ui, sans-serif`;
+    const ops = [];
+    let y = pad;
+    const add = (text, size, weight, color = "#121a1c", gap = 8) => {
+      ctx.font = font(size, weight);
+      for (const l of wrapText(ctx, text, W - pad * 2)) { ops.push({ l, size, weight, color, y: y + size }); y += size * 1.3; }
+      y += gap;
+    };
+    add("SkinSense weekly routine", 52, 800, "#0f4b53", 4);
+    add(`Started ${fmt(S.profile.createdAt || Date.now())} · ${r.sensitivity} sensitivity`, 26, 400, "#4b5a5e", 24);
+    for (const e of r.entries) {
+      add(`${areaLabel(e.area)}: ${e.concerns.map(cLabel).join(", ").toLowerCase()}`, 34, 800, "#121a1c", 6);
+      for (const it of e.items) add(`• ${it.product.name}: ${it.paused ? "paused" : `${times(it.usesPerWeek).toLowerCase()}, ${daysTxt(it.days)}`}`, 26, 400, "#121a1c", 2);
+      y += 18;
+    }
+    add("Not medical advice. See a dermatologist if your skin is painful, severe or getting worse.", 22, 400, "#4b5a5e", 0);
+    c.width = W; c.height = Math.ceil(y + pad);
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, c.height);
+    ctx.fillStyle = "#0f4b53"; ctx.fillRect(0, 0, W, 16);
+    for (const o of ops) { ctx.font = font(o.size, o.weight); ctx.fillStyle = o.color; ctx.fillText(o.l, pad, o.y); }
+    const blob = await new Promise((res) => c.toBlob(res, "image/png"));
+    const out = await saveFile("skinsense-routine.png", blob);
+    S.flash = out.ok ? "Image saved." : out.code === "declined" ? "Save cancelled." : "Saving files isn't available here. Try the print view instead.";
+  }
+
+  // ---------- Coach ----------
+  function viewCoach() {
+    const r = routine();
+    if (!r) return `<section class="hero band"><div class="wrap"><h1>Routine coach</h1></div></section>
+      <section class="band"><div class="wrap"><div class="empty"><h2>Build a routine first</h2><p class="muted">The coach checks in weekly and adjusts your plan.</p><a class="btn primary" href="#map">Go to body map</a></div></div></section>`;
+    const q = (key, label, opts) => `<div class="q"><span id="q-${key}" style="font-weight:500">${label}</span><div class="qs" role="group" aria-labelledby="q-${key}">${opts.map(([v, t]) =>
+      `<button data-a="ci" data-v="${key}|${v}" aria-pressed="${S.ci[key] === v}">${t}</button>`).join("")}</div></div>`;
+    const list = L.reorderList(r, S.rules);
+    const adv = S.advice;
+    return `<section class="hero band"><div class="wrap"><h1>Routine coach</h1>
+      <p class="muted" style="margin-top:8px;max-width:60ch">A quick weekly check-in. Your plan adjusts to how your skin feels. No streaks, no pressure; skip a week whenever you like.</p></div></section>
+      <section class="band"><div class="wrap grid2">
+      <div class="card"><h2>This week's check-in</h2>
+        ${q("tightness", "Does your skin feel tight?", [["none", "Not at all"], ["some", "Some"], ["alot", "A lot"]])}
+        ${q("flaking", "Any white flaking?", [["none", "None"], ["some", "Some"], ["alot", "A lot"]])}
+        ${q("progress", "Compared with last week", [["better", "Better"], ["same", "Same"], ["worse", "Worse"]])}
+        <div class="row"><button class="btn primary" data-a="ci-submit">Save check-in</button></div>
+        ${S.ciErr ? `<p class="err">${esc(S.ciErr)}</p>` : ""}
+        ${adv ? adv.messages.map((m) => `<p class="note ${{ danger: "n-bad", warn: "n-warn", ok: "n-ok" }[m.level] || "n-info"}">${esc(m.text)}</p>`).join("") : ""}
+        ${adv && adv.adjustments.length ? `<p class="note n-info">Plan updated: ${esc(adv.adjustments.map((a) => `${S.ids.get(a.id).name} on ${areaLabel(a.area).toLowerCase()}, ${a.from} → ${a.to} a week`).join("; "))}.${adv.additions.length ? ` Added ${esc([...new Set(adv.additions.map((a) => S.ids.get(a.id).name))].join(", "))}.` : ""}</p>` : ""}
+      </div>
+      <div class="card"><h2>Your plan</h2><div class="list">${r.entries.flatMap((e) => e.items.map((it) =>
+        `<div class="li"><span>${esc(it.product.name)} <span class="muted small">· ${esc(areaLabel(e.area))}</span></span><span class="tag">${it.paused ? "Paused" : times(it.usesPerWeek)}${it.adjusted ? `, was ${it.previousUses}` : ""}</span></div>`)).join("")}</div>
+        ${S.overrides.adjustments.length || S.overrides.additions.length || S.overrides.pause ? `<button class="btn quiet" data-a="coach-reset">Undo coach changes</button>` : ""}</div>
+      <div class="card"><h2>Reorder reminders</h2><p class="small muted">Worked out from pumps per use, uses per week and bottle size.</p>
+        <div class="list">${list.map((x) => `<div class="li"><div><b>${esc(x.product.name)}</b><br><span class="small muted">Runs out around ${fmt(x.bottle.runOut)} · about ${x.bottle.weeks} weeks</span></div>
+          <div class="row"><button class="chip" data-a="remind" data-v="${x.product.id}" aria-pressed="${!!S.reminders[x.product.id]}">Remind me ${fmt(x.remindOn)}</button></div></div>`).join("")}</div>
+        <div class="row"><button class="btn" data-a="ics">Add reminders to calendar (.ics)</button></div>
+        ${S.flash ? `<p class="note n-info" role="status">${esc(S.flash)}</p>` : ""}</div>
+      <div class="card"><h2>Photo timeline</h2><p class="small muted">Photos stay on this device. They are never uploaded.</p>
+        <label for="ph-area">Area</label><select id="ph-area" data-a="ph-area">${r.entries.map((e) => `<option value="${e.area}" ${S.photoArea === e.area ? "selected" : ""}>${esc(areaLabel(e.area))}</option>`).join("")}</select>
+        <label class="btn" style="text-align:center">Add a photo<input type="file" accept="image/*" id="ph-file" class="sr"></label>
+        ${S.photoMsg ? `<p class="note n-info">${esc(S.photoMsg)}</p>` : ""}
+        <div id="ph-list">${photoBlock()}</div></div>
+      <div class="card"><h2>Check-in history</h2>${S.checkins.length ? `<div class="list">${[...S.checkins].reverse().map((c) =>
+        `<div class="li"><span>${fmt(c.date)}</span><span class="small">Tightness: ${esc(LV[c.tightness] || c.tightness)} · flaking: ${esc(LV[c.flaking] || c.flaking)} · ${esc(c.progress)}</span></div>`).join("")}</div>
+        <button class="btn quiet" data-a="ci-clear">Clear history</button>` : `<p class="muted">No check-ins yet. Your first one sets the baseline.</p>`}</div>
+      </div></section>`;
+  }
+
+  function photoBlock() {
+    const L2 = S.photoList;
+    if (!L2.length) return `<p class="muted small">No photos for this area yet. Take one in the same light each time for a fair comparison.</p>`;
+    const first = L2[0], last = L2[L2.length - 1];
+    return `<div class="thumbs">${L2.map((p) => `<figure><img src="${p.url}" alt="Photo from ${fmt(p.date)}"><figcaption>${fmt(p.date)}<br><button class="btn icon quiet" data-a="ph-del" data-v="${p.id}">Delete</button></figcaption></figure>`).join("")}</div>
+      ${L2.length > 1 ? `<p style="font-weight:700">Before and after</p><div class="ba" id="ba"><img src="${first.url}" alt="Before, ${fmt(first.date)}"><img class="after" src="${last.url}" alt="After, ${fmt(last.date)}"><span class="bar"></span></div>
+      <label for="ba-r" class="small">Slide to compare ${fmt(first.date)} and ${fmt(last.date)}</label><input type="range" id="ba-r" min="0" max="100" step="1" value="50">` : ""}`;
+  }
+
+  async function loadPhotos() {
+    S.photoList.forEach((p) => URL.revokeObjectURL(p.url));
+    const list = await photos.list(S.photoArea);
+    S.photoList = list.map((p) => ({ ...p, url: URL.createObjectURL(p.blob) }));
+    const el = $("#ph-list");
+    if (el) el.innerHTML = photoBlock();
+  }
+
+  // ---------- Cart ----------
+  function cartLines() {
+    if (S.cart) return S.cart;
+    const r = routine();
+    S.cart = r ? r.entries.flatMap((e) => e.items.filter((i) => !i.paused).map((i) => ({ id: i.product.id, area: e.area, qty: 1 }))) : [];
+    return S.cart;
+  }
+  function lineUses(line, r) {
+    const e = r?.entries.find((x) => x.area === line.area);
+    const it = e?.items.find((i) => i.product.id === line.id);
+    if (it) return it.usesPerWeek;
+    return L.usesPerWeek(S.ids.get(line.id), S.profile.sensitivity || "medium", [], S.rules);
+  }
+
+  function viewCart() {
+    const cart = cartLines();
+    const r = routine();
+    const sens = S.profile.sensitivity || "medium";
+    const clashes = L.detectClashes(cart, S.catalog, S.rules, sens);
+    const tips = L.cartAdvice(cart, S.catalog, S.rules, sens);
+    const total = cart.reduce((s, l) => s + (S.ids.get(l.id)?.price || 0) * l.qty, 0);
+    return `<section class="hero band"><div class="wrap"><h1>Smart cart</h1>
+      <p class="muted" style="margin-top:8px;max-width:60ch">A practice cart that checks for clashes before checkout. Nothing is ordered and no payment is taken.</p></div></section>
+      <section class="band"><div class="wrap grid2">
+      <div class="card"><h2>Your cart</h2>
+        ${cart.length ? `<div class="list">${cart.map((l, i) => {
+          const p = S.ids.get(l.id);
+          return `<div class="li" style="align-items:start"><div style="flex:1 1 240px;display:grid;gap:6px">
+              <b>${esc(p.name)}</b><span class="small muted">${p.active_pct ? `${esc(p.active_pct)}% ` : ""}${esc(p.active)} · ${lineUses(l, r) ? times(lineUses(l, r)).toLowerCase() : "not advised at your sensitivity"}</span>
+              <span class="row" style="flex-wrap:nowrap;gap:8px"><label class="small" for="ar-${i}" style="flex:none">Used on</label><select id="ar-${i}" data-a="cart-area" data-v="${i}" style="max-width:240px">${S.rules.areas.map((a) => `<option value="${a.id}" ${l.area === a.id ? "selected" : ""}>${esc(a.label)}</option>`).join("")}</select></span></div>
+            <div style="display:grid;gap:6px;justify-items:end"><span class="price">₹${(p.price * l.qty).toLocaleString("en-IN")}</span>
+              <span class="qty"><button data-a="qty" data-v="${i}|-1" aria-label="Fewer ${esc(p.name)}">−</button><span aria-live="polite">${l.qty}</span><button data-a="qty" data-v="${i}|1" aria-label="More ${esc(p.name)}">+</button></span></div></div>`;
+        }).join("")}</div>
+        <div class="row" style="justify-content:space-between"><b>Total</b><b class="price" style="font-size:22px">₹${total.toLocaleString("en-IN")}</b></div>` :
+        `<div class="empty"><p>Your cart is empty.</p>${r ? `<button class="btn" data-a="cart-routine">Add my routine</button>` : `<a class="btn" href="#map">Build a routine</a>`}</div>`}
+        <label for="add-sel">Add a product</label>
+        <div class="row" style="flex-wrap:nowrap"><select id="add-sel">${S.catalog.products.map((p) => `<option value="${p.id}">${esc(p.name)} · ₹${p.price}</option>`).join("")}</select><button class="btn" data-a="cart-add">Add</button></div>
+        <div class="row">${r && cart.length ? `<button class="btn quiet" data-a="cart-routine">Reset to my routine</button>` : ""}${cart.length ? `<button class="btn quiet" data-a="cart-empty">Empty cart</button>` : ""}</div>
+      </div>
+      <div class="card"><h2>Cart check</h2>
+        ${clashes.length ? clashes.map((c) => `<div class="note ${c.severity === "high" ? "n-bad" : "n-warn"}" style="display:grid;gap:6px">
+            <div class="row"><span class="sev ${c.severity}">${c.severity === "high" ? "High" : "Medium"}</span><b>${esc(c.title)}</b></div>
+            <span>${esc(c.fix)}</span>
+            ${c.swapTo ? `<div><button class="btn icon" data-a="cart-swap" data-v="${c.ids[0]}|${c.swapTo}|${c.area}">Swap it</button></div>` : ""}</div>`).join("") :
+          cart.length ? `<p class="note n-ok">No clashes. Everything here works together.</p>` : `<p class="muted">Add products to check them.</p>`}
+        ${tips.map((t) => `<p class="note n-info">${esc(t.text)} ${t.addId ? `<button class="btn icon" data-a="cart-fix" data-v="${t.addId}">Add ${esc(S.ids.get(t.addId).name)}</button>` : ""}</p>`).join("")}
+        ${cart.length ? `<button class="btn primary" data-a="checkout">Check out</button>` : ""}
+        ${S.checkout ? `<p class="note ${S.checkout.ok ? "n-ok" : "n-bad"}" role="status">${esc(S.checkout.text)}</p>` : ""}
+      </div></div></section>`;
+  }
+
+  // ---------- Shell ----------
+  function reminderBanner() {
+    const r = routine();
+    const el = $("#remind");
+    if (!r) { el.innerHTML = ""; return; }
+    const today = new Date();
+    const due = L.reorderList(r, S.rules).filter((x) => S.reminders[x.product.id] && x.remindOn && x.remindOn <= today);
+    el.innerHTML = due.length ? `<p class="remind">Time to reorder: ${due.map((x) => `${esc(x.product.name)} (runs out around ${fmt(x.bottle.runOut)})`).join("; ")}.</p>` : "";
+  }
+
+  function current() { const h = location.hash.slice(1); return VIEWS.includes(h) ? h : "map"; }
+
+  function render() {
+    const a = document.activeElement;
+    const key = a && a.dataset ? [a.dataset.a, a.dataset.v, a.id] : null;
+    const v = current();
+    document.querySelectorAll(".tabs a").forEach((x) => { if (x.dataset.view === v) x.setAttribute("aria-current", "page"); else x.removeAttribute("aria-current"); });
+    $("#app").innerHTML = { map: viewMap, coach: viewCoach, cart: viewCart }[v]();
+    reminderBanner();
+    if (key && (key[0] || key[2])) {
+      const sel = key[2] ? `#${CSS.escape(key[2])}` : `[data-a="${key[0]}"]${key[1] ? `[data-v="${CSS.escape(key[1])}"]` : ""}`;
+      const el = document.querySelector(sel);
+      if (el) el.focus({ preventScroll: true });
+    }
+    if (v === "coach" && routine()) {
+      if (!S.photoArea || !routine().entries.some((e) => e.area === S.photoArea)) S.photoArea = routine().entries[0].area;
+      loadPhotos();
+    }
+  }
+
+  function toggleArea(area) {
+    S.parse.msg = null;
+    const i = S.profile.areas.findIndex((a) => a.area === area);
+    if (i >= 0) S.profile.areas.splice(i, 1);
+    else {
+      const pending = (S.parse.pending || []).filter((c) => (S.rules.area_concerns[area] || []).includes(c));
+      S.profile.areas.push({ area, concerns: pending, notes: "" });
+      if (pending.length) S.parse.pending = S.parse.pending.filter((c) => !pending.includes(c));
+      const info = S.rules.areas.find((x) => x.id === area);
+      if (!info.views.includes(S.view)) S.view = info.views[0];
+    }
+    persistProfile(); S.cart = null;
+  }
+
+  function submitCheckin() {
+    const ci = S.ci;
+    if (!ci.tightness || !ci.flaking || !ci.progress) { S.ciErr = "Answer all three questions first."; render(); return; }
+    S.ciErr = "";
+    S.checkins.push({ date: Date.now(), ...ci });
+    store.set("checkins", S.checkins);
+    const adv = L.coachAdvice(S.checkins, routine(), S.catalog, S.rules);
+    S.advice = adv; store.set("advice", adv);
+    const o = S.overrides;
+    for (const a of adv.adjustments) { o.adjustments = o.adjustments.filter((x) => !(x.area === a.area && x.id === a.id)); o.adjustments.push(a); }
+    for (const a of adv.additions) if (!o.additions.some((x) => x.area === a.area && x.id === a.id)) o.additions.push(a);
+    if (adv.pause) o.pause = true;
+    store.set("overrides", o);
+    S.ci = {};
+    render();
+  }
+
+  async function exportICS() {
+    const r = routine();
+    const list = L.reorderList(r, S.rules).filter((x) => x.remindOn && (S.reminders[x.product.id] || !Object.values(S.reminders).some(Boolean)));
+    const ics = L.makeICS(list.map((x) => ({ title: `Reorder ${x.product.name}`, date: x.remindOn, description: `Runs out around ${fmt(x.bottle.runOut)} at your current routine.` })));
+    const out = await saveFile("skinsense-reminders.ics", ics);
+    if (out.ok) S.flash = "Calendar file saved. Open it to add the reminders.";
+    else if (out.code === "declined") S.flash = "Save cancelled.";
+    else {
+      try { await navigator.clipboard.writeText(ics); S.flash = "Calendar files can't be saved in this view, so the .ics text was copied. Paste it into a file named reminders.ics."; }
+      catch { S.flash = "Calendar files can't be saved in this view. Open SkinSense in a normal browser tab to download them."; }
+    }
+    render();
+  }
+
+  document.addEventListener("click", async (ev) => {
+    const t = ev.target.closest("[data-a]");
+    if (!t || t.tagName === "SELECT" || t.type === "radio" || t.type === "checkbox" || t.tagName === "INPUT") return;
+    const a = t.dataset.a, v = t.dataset.v;
+    S.flash = "";
+    if (a === "view") S.view = v;
+    else if (a === "area-toggle") toggleArea(v);
+    else if (a === "area-remove") toggleArea(v);
+    else if (a === "concern") {
+      const [area, c] = v.split("|");
+      const e = S.profile.areas.find((x) => x.area === area);
+      e.concerns = e.concerns.includes(c) ? e.concerns.filter((x) => x !== c) : [...e.concerns, c];
+      S.parse.msg = null;
+      persistProfile(); S.cart = null;
+    } else if (a === "sens") { S.parse.msg = null; S.profile.sensitivity = v; persistProfile(); S.cart = null; }
+    else if (a === "clear") { S.profile = { areas: [], sensitivity: "medium", createdAt: Date.now() }; S.overrides = { adjustments: [], additions: [], pause: false }; store.set("overrides", S.overrides); S.parse = { text: "", msg: null, busy: false, err: "" }; persistProfile(); S.cart = null; }
+    else if (a === "save-routine") { persistProfile(); S.flash = store.set("routineSavedAt", Date.now()) ? "Routine saved on this device." : "This browser blocked local storage, so the routine can't be saved here."; }
+    else if (a === "print-toggle") S.print = !S.print;
+    else if (a === "print-now") { try { window.print(); } catch { /* blocked */ } S.flash = "If no print dialog opened, printing is blocked in this view. Use Save as image, or open SkinSense in its own tab."; }
+    else if (a === "save-image") { const r = routine(); if (r) await saveImage(r); }
+    else if (a === "ci") { const [k, val] = v.split("|"); S.ci[k] = val; S.ciErr = ""; }
+    else if (a === "ci-submit") return submitCheckin();
+    else if (a === "ci-clear") { S.checkins = []; S.advice = null; store.set("checkins", []); store.remove("advice"); }
+    else if (a === "coach-reset") { S.overrides = { adjustments: [], additions: [], pause: false }; store.set("overrides", S.overrides); S.advice = null; store.remove("advice"); }
+    else if (a === "remind") { S.reminders[v] = !S.reminders[v]; store.set("reminders", S.reminders); }
+    else if (a === "ics") return exportICS();
+    else if (a === "ph-del") { await photos.remove(v); await loadPhotos(); return; }
+    else if (a === "qty") { const [i, d] = v.split("|").map(Number); S.cart[i].qty += d; if (S.cart[i].qty <= 0) S.cart.splice(i, 1); store.set("cart", S.cart); S.checkout = null; }
+    else if (a === "cart-add") { const id = $("#add-sel").value; const p = S.ids.get(id); const l = S.cart.find((x) => x.id === id); if (l) l.qty++; else S.cart.push({ id, area: p.safe_areas[0], qty: 1 }); store.set("cart", S.cart); S.checkout = null; }
+    else if (a === "cart-routine") { S.cart = null; cartLines(); store.set("cart", S.cart); S.checkout = null; }
+    else if (a === "cart-empty") { S.cart = []; store.set("cart", S.cart); S.checkout = null; }
+    else if (a === "cart-swap") { const [from, to, area] = v.split("|"); const l = S.cart.find((x) => x.id === from && x.area === area); if (l) l.id = to; store.set("cart", S.cart); S.checkout = null; }
+    else if (a === "cart-fix") { const p = S.ids.get(v); const ex = S.cart.find((x) => x.id.startsWith("wash") && x.area); S.cart.push({ id: v, area: ex && p.safe_areas.includes(ex.area) ? ex.area : p.safe_areas[0], qty: 1 }); store.set("cart", S.cart); S.checkout = null; }
+    else if (a === "checkout") {
+      const high = L.detectClashes(S.cart, S.catalog, S.rules, S.profile.sensitivity || "medium").filter((c) => c.severity === "high");
+      S.checkout = high.length ? { ok: false, text: `Fix ${high.length} high-severity clash${high.length > 1 ? "es" : ""} first. Then check out again.` } : { ok: true, text: "All clear. This is a practice cart, so nothing is ordered." };
+    } else return;
+    render();
+  });
+
+  document.addEventListener("keydown", (ev) => {
+    const g = ev.target.closest?.(".rg");
+    if (g && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); g.dispatchEvent(new MouseEvent("click", { bubbles: true })); }
+  });
+
+  document.addEventListener("input", (ev) => {
+    const t = ev.target;
+    if (t.id === "ba-r") { const b = $("#ba"); b.querySelector(".after").style.clipPath = `inset(0 0 0 ${t.value}%)`; b.querySelector(".bar").style.left = `${t.value}%`; }
+  });
+
+  document.addEventListener("change", async (ev) => {
+    const t = ev.target;
+    if (t.dataset.a === "cart-area") { S.cart[+t.dataset.v].area = t.value; store.set("cart", S.cart); S.checkout = null; render(); }
+    else if (t.dataset.a === "ph-area") { S.photoArea = t.value; await loadPhotos(); }
+    else if (t.id === "ph-file" && t.files?.[0]) {
+      const f = t.files[0];
+      if (!f.type.startsWith("image/")) { S.photoMsg = "That file isn't an image."; render(); return; }
+      await photos.add(S.photoArea, f);
+      S.photoMsg = (await photos.persistent()) ? "Photo saved on this device." : "Photo kept for this visit only: this browser blocks on-device storage.";
+      render();
+    }
+  });
+
+  window.addEventListener("hashchange", () => { S.flash = ""; render(); $("#app").focus({ preventScroll: true }); window.scrollTo(0, 0); });
+
+  async function boot() {
+    try {
+      const [catalog, rules] = [CATALOG, RULES];
+      S.catalog = catalog; S.rules = rules; S.ids = L.byId(catalog);
+    } catch (e) {
+      $("#app").innerHTML = `<section class="band"><div class="wrap empty"><h2>Couldn't load the product list</h2><p class="muted">${esc(e.message)}</p><button class="btn" onclick="location.reload()">Try again</button></div></section>`;
+      return;
+    }
+    if (!S.profile) { S.profile = { ...structuredClone(EXAMPLE), createdAt: Date.now() }; S.isExample = true; }
+    if (S.cart) S.cart = S.cart.filter((l) => S.ids.has(l.id));
+    render();
+  }
+  boot();
+}
+
+}
+</script>
+</body>
+</html>
