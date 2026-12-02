@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "ml_per_pump": 2,
+  "tiers": [
+    "gentle",
+    "medium",
+    "strong"
+  ],
+  "sensitivity_cap": {
+    "low": "strong",
+    "medium": "medium",
+    "high": "gentle"
+  },
+  "areas": [
+    {
+      "id": "back",
+      "label": "Back",
+      "views": [
+        "back"
+      ],
+      "intimate": false
+    },
+    {
+      "id": "shoulders",
+      "label": "Shoulders",
+      "views": [
+        "front",
+        "back"
+      ],
+      "intimate": false
+    },
+    {
+      "id": "arms",
+      "label": "Arms",
+      "views": [
+        "front",
+        "back"
+      ],
+      "intimate": false
+    },
+    {
+      "id": "underarms",
+      "label": "Underarms",
+      "views": [
+        "front"
+      ],
+      "intimate": false
+    },
+    {
+      "id": "torso",
+      "label": "Chest and stomach",
+      "views": [
+        "front"
+      ],
+      "intimate": false
+    },
+    {
+      "id": "legs",
+      "label": "Legs",
+      "views": [
+        "front",
+        "back"
+      ],
+      "intimate": false
+    },
+    {
+      "id": "bikini",
+      "label": "Bikini line",
+      "views": [
+        "front"
+      ],
+      "intimate": true
+    }
+  ],
+  "concerns": [
+    {
+      "id": "bumps",
+      "label": "Rough bumps"
+    },
+    {
+      "id": "dark_marks",
+      "label": "Dark marks"
+    },
+    {
+      "id": "dryness",
+      "label": "Dryness or flaking"
+    },
+    {
+      "id": "odour",
+      "label": "Odour"
+    },
+    {
+      "id": "ingrowns",
+      "label": "Ingrown hairs"
+    },
+    {
+      "id": "breakouts",
+      "label": "Breakouts"
+    },
+    {
+      "id": "tan",
+      "label": "Tan or dullness"
+    },
+    {
+      "id": "rough_patches",
+      "label": "Rough elbows or knees"
+    },
+    {
+      "id": "razor_burn",
+      "label": "Razor burn"
+    },
+    {
+      "id": "oiliness",
+      "label": "Oily, congested skin"
+    }
+  ],
+  "area_concerns": {
+    "back": [
+      "breakouts",
+      "oiliness",
+      "bumps",
+      "dark_marks",
+      "tan",
+      "dryness"
+    ],
+    "shoulders": [
+      "breakouts",
+      "oiliness",
+      "bumps",
+      "dark_marks",
+      "tan",
+      "dryness"
+    ],
+    "arms": [
+      "bumps",
+      "rough_patches",
+      "dark_marks",
+      "tan",
+      "dryness",
+      "ingrowns",
+      "razor_burn"
+    ],
+    "underarms": [
+      "odour",
+      "dark_marks",
+      "ingrowns",
+      "razor_burn"
+    ],
+    "torso": [
+      "breakouts",
+      "oiliness",
+      "dark_marks",
+      "tan",
+      "dryness"
+    ],
+    "legs": [
+      "bumps",
+      "rough_patches",
+      "dark_marks",
+      "tan",
+      "dryness",
+      "ingrowns",
+      "razor_burn"
+    ],
+    "bikini": [
+      "ingrowns",
+      "razor_burn",
+      "dark_marks"
+    ]
+  },
+  "min_effective_tier": {
+    "breakouts": "medium",
+    "bumps": "medium",
+    "dark_marks": "medium",
+    "dryness": "gentle",
+    "odour": "medium",
+    "ingrowns": "medium",
+    "tan": "medium",
+    "rough_patches": "medium",
+    "razor_burn": "gentle",
+    "oiliness": "gentle"
+  },
+  "rules": [
+    {
+      "id": "no_fragrance_intimate",
+      "theme": "T1",
+      "text": "No fragranced product on intimate areas. Use an intimate-safe, fragrance-free wash there instead."
+    },
+    {
+      "id": "no_double_exfoliant",
+      "theme": "T3",
+      "text": "Never two exfoliants on the same area on the same day."
+    },
+    {
+      "id": "tier_cap_by_sensitivity",
+      "theme": "T5",
+      "text": "Strength is capped by sensitivity: high allows gentle only, medium allows up to medium."
+    },
+    {
+      "id": "wash_cap_dry_or_sensitive",
+      "theme": "T3",
+      "text": "Active washes are capped at 3 uses a week for dry or highly sensitive skin.",
+      "max_active_wash_uses": 3
+    },
+    {
+      "id": "exfoliant_needs_leave_on",
+      "theme": "T4",
+      "text": "Any rinse-off exfoliant must be paired with a leave-on product."
+    }
+  ],
+  "coach": {
+    "high_irritation_wash_limit": 3,
+    "cut_back_to": 3,
+    "worse_weeks_to_pause": 2,
+    "reminder_days_before": 5
+  },
+  "timelines": {
+    "breakouts": {
+      "w2": "Many people notice fewer new spots starting.",
+      "w6": "Breakouts are usually calmer; existing marks may still show.",
+      "w12": "Most people see a clear difference. Keep going to maintain it."
+    },
+    "bumps": {
+      "w2": "Skin often feels smoother to the touch before it looks different.",
+      "w6": "Many people notice fewer, flatter bumps.",
+      "w12": "Bumps usually look clearly reduced. They tend to return if you stop completely."
+    },
+    "dark_marks": {
+      "w2": "Little visible change is normal at this point.",
+      "w6": "Many people notice marks starting to soften at the edges.",
+      "w12": "Marks are often noticeably lighter. Deep or old marks can take longer."
+    },
+    "dryness": {
+      "w2": "Tightness and flaking usually ease within days to two weeks.",
+      "w6": "Skin usually feels comfortable and stays that way between applications.",
+      "w12": "A stable routine, with fewer flare-ups when the weather changes."
+    },
+    "odour": {
+      "w2": "Odour control works from the first day for most people.",
+      "w6": "Many people find they need to reapply less often.",
+      "w12": "If you also chose dark marks, tone often looks more even by now."
+    },
+    "ingrowns": {
+      "w2": "Fewer new red bumps after shaving or waxing.",
+      "w6": "Trapped hairs often surface more easily and redness settles.",
+      "w12": "Many people see far fewer ingrowns. Marks they left may need longer."
+    },
+    "tan": {
+      "w2": "Skin often looks a little brighter as dull surface cells clear.",
+      "w6": "Many people notice a more even tone. Daily sunscreen helps it hold.",
+      "w12": "Tan lines usually look softer. New sun exposure brings tan back."
+    },
+    "rough_patches": {
+      "w2": "Patches usually feel softer within the first two weeks.",
+      "w6": "Many people notice smoother, less ashy elbows and knees.",
+      "w12": "Patches tend to stay smooth while you keep moisturising."
+    },
+    "razor_burn": {
+      "w2": "Redness after shaving usually calms within days.",
+      "w6": "Fewer flare-ups, especially with a sharp blade and shaving with the hair.",
+      "w12": "Most people get through shaving with little or no burn."
+    },
+    "oiliness": {
+      "w2": "Skin often feels less greasy by the end of the day.",
+      "w6": "Many people notice fewer clogged pores and blackheads.",
+      "w12": "A steady balance. Stopping completely can bring congestion back."
+    }
+  },
+  "wash_off_note": "Wash-off products alone rarely fade dark marks or bumps. They touch the skin for about a minute; the leave-on does most of the work.",
+  "scent_pairing_notes": [
+    "Wearing perfume most days? The unscented roll-on avoids two scents competing.",
+    "Don't layer a scented roll-on under a strong perfume. Spray perfume on clothes or pulse points instead.",
+    "Scent fading is not protection fading. The acids keep working on odour after the scent has gone.",
+    "If you need a fresh scent later in the day, reapply on clean, dry skin rather than on top of sweat."
+  ],
+  "parser": {
+    "areas": {
+      "back": [
+        "back",
+        "spine",
+        "bacne"
+      ],
+      "shoulders": [
+        "shoulder"
+      ],
+      "arms": [
+        "arm",
+        "elbow",
+        "bicep",
+        "tricep"
+      ],
+      "underarms": [
+        "underarm",
+        "armpit",
+        "under arm",
+        "pits"
+      ],
+      "torso": [
+        "chest",
+        "stomach",
+        "belly",
+        "torso",
+        "tummy"
+      ],
+      "legs": [
+        "leg",
+        "thigh",
+        "knee",
+        "shin",
+        "calf",
+        "calves"
+      ],
+      "bikini": [
+        "bikini",
+        "groin",
+        "pubic",
+        "intimate",
+        "private"
+      ]
+    },
+    "concerns": {
+      "bumps": [
+        "bump",
+        "rough",
+        "strawberry",
+        "chicken skin",
+        "keratosis",
+        "texture",
+        "gooseflesh"
+      ],
+      "dark_marks": [
+        "dark mark",
+        "dark spot",
+        "pigment",
+        "marks",
+        "discolou",
+        "discolor",
+        "uneven tone",
+        "darkening",
+        "dark"
+      ],
+      "dryness": [
+        "dry",
+        "flak",
+        "tight",
+        "itchy",
+        "scaly",
+        "peel"
+      ],
+      "odour": [
+        "odour",
+        "odor",
+        "smell",
+        "sweat",
+        "stink"
+      ],
+      "ingrowns": [
+        "ingrown",
+        "razor",
+        "shav",
+        "wax",
+        "in-grown"
+      ],
+      "breakouts": [
+        "acne",
+        "breakout",
+        "pimple",
+        "zit",
+        "blemish",
+        "whitehead",
+        "blackhead"
+      ],
+      "tan": [
+        "tan",
+        "dull"
+      ],
+      "rough_patches": [
+        "elbow",
+        "knee",
+        "rough patch",
+        "ashy"
+      ],
+      "razor_burn": [
+        "razor burn",
+        "razor rash",
+        "after shaving"
+      ],
+      "oiliness": [
+        "oily",
+        "greasy",
+        "congest",
+        "blackhead"
+      ]
+    },
+    "sensitivity": {
+      "high": [
+        "sensitive",
+        "sting",
+        "burn",
+        "react",
+        "red easily",
+        "irritat",
+        "eczema"
+      ],
+      "low": [
+        "tough skin",
+        "oily",
+        "never react",
+        "resilient"
+      ]
+    },
+    "perfume": [
+      "perfume",
+      "fragrance",
+      "cologne",
+      "scent"
+    ]
+  },
+  "primary_kind": {
+    "breakouts": "wash",
+    "bumps": "wash",
+    "dark_marks": "leave",
+    "dryness": "leave",
+    "odour": "roll-on",
+    "ingrowns": "leave",
+    "tan": "leave",
+    "rough_patches": "leave",
+    "razor_burn": "leave",
+    "oiliness": "wash"
+  }
+}

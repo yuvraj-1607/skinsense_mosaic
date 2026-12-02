@@ -1,0 +1,640 @@
+{
+  "version": 1,
+  "currency": "INR",
+  "note": "Generic, ingredient-based sample catalog. Swap this file to use your own range; keep the field names.",
+  "products": [
+    {
+      "id": "wash-intimate-ph",
+      "name": "Gentle pH-balanced wash",
+      "type": "wash",
+      "active": "Mild surfactants, pH 5",
+      "active_pct": 0,
+      "what_it_does": "Cleans without acids or scent, so it is safe for the bikini line and other sensitive zones.",
+      "concerns": [
+        "ingrowns",
+        "dryness",
+        "odour"
+      ],
+      "safe_areas": [
+        "back",
+        "shoulders",
+        "arms",
+        "underarms",
+        "torso",
+        "legs",
+        "bikini"
+      ],
+      "intimate_safe": true,
+      "fragrance": false,
+      "fragrance_longevity_note": null,
+      "exfoliant": false,
+      "rinse_off": true,
+      "strength_tier": "gentle",
+      "max_uses_per_week": {
+        "low": 7,
+        "medium": 7,
+        "high": 7
+      },
+      "pair_with": null,
+      "lather": "medium",
+      "pumps_per_use": 2,
+      "size_ml": 200,
+      "price": 299
+    },
+    {
+      "id": "wash-hydrating",
+      "name": "Hydrating cream wash",
+      "type": "wash",
+      "active": "Glycerin and oat lipids",
+      "active_pct": 5,
+      "what_it_does": "A soft, non-stripping wash for the days you skip an active wash.",
+      "concerns": [
+        "dryness"
+      ],
+      "safe_areas": [
+        "back",
+        "shoulders",
+        "arms",
+        "underarms",
+        "torso",
+        "legs"
+      ],
+      "intimate_safe": false,
+      "fragrance": false,
+      "fragrance_longevity_note": null,
+      "exfoliant": false,
+      "rinse_off": true,
+      "strength_tier": "gentle",
+      "max_uses_per_week": {
+        "low": 7,
+        "medium": 7,
+        "high": 7
+      },
+      "pair_with": null,
+      "lather": "high",
+      "pumps_per_use": 2,
+      "size_ml": 400,
+      "price": 349
+    },
+    {
+      "id": "wash-salicylic-05",
+      "name": "Calm 0.5% salicylic wash",
+      "type": "wash",
+      "active": "Salicylic acid (BHA)",
+      "active_pct": 0.5,
+      "what_it_does": "A low-strength, fragrance-free BHA wash that keeps pores clear with little risk of stinging.",
+      "concerns": [
+        "breakouts",
+        "bumps",
+        "oiliness"
+      ],
+      "safe_areas": [
+        "back",
+        "shoulders",
+        "torso",
+        "arms",
+        "legs"
+      ],
+      "intimate_safe": false,
+      "fragrance": false,
+      "fragrance_longevity_note": null,
+      "exfoliant": true,
+      "rinse_off": true,
+      "strength_tier": "gentle",
+      "max_uses_per_week": {
+        "low": 7,
+        "medium": 5,
+        "high": 3
+      },
+      "pair_with": "lotion",
+      "lather": "medium",
+      "pumps_per_use": 2,
+      "size_ml": 250,
+      "price": 329
+    },
+    {
+      "id": "wash-salicylic-1",
+      "name": "Clarifying 1% salicylic wash",
+      "type": "wash",
+      "active": "Salicylic acid (BHA)",
+      "active_pct": 1,
+      "what_it_does": "Unclogs pores on oily areas such as the back and shoulders.",
+      "concerns": [
+        "breakouts",
+        "bumps",
+        "oiliness"
+      ],
+      "safe_areas": [
+        "back",
+        "shoulders",
+        "torso",
+        "arms",
+        "legs"
+      ],
+      "intimate_safe": false,
+      "fragrance": true,
+      "fragrance_longevity_note": null,
+      "exfoliant": true,
+      "rinse_off": true,
+      "strength_tier": "medium",
+      "max_uses_per_week": {
+        "low": 5,
+        "medium": 3,
+        "high": 2
+      },
+      "pair_with": "lotion",
+      "lather": "low",
+      "pumps_per_use": 5,
+      "size_ml": 250,
+      "price": 349
+    },
+    {
+      "id": "wash-aha-bha-5",
+      "name": "Smoothing 5% AHA/BHA wash",
+      "type": "wash",
+      "active": "Lactic 3%, glycolic 1%, salicylic 1%",
+      "active_pct": 5,
+      "what_it_does": "Loosens the keratin plugs behind rough bumps and evens out dull, uneven texture.",
+      "concerns": [
+        "bumps",
+        "dark_marks",
+        "ingrowns",
+        "tan"
+      ],
+      "safe_areas": [
+        "arms",
+        "legs",
+        "back",
+        "shoulders",
+        "torso"
+      ],
+      "intimate_safe": false,
+      "fragrance": true,
+      "fragrance_longevity_note": null,
+      "exfoliant": true,
+      "rinse_off": true,
+      "strength_tier": "medium",
+      "max_uses_per_week": {
+        "low": 4,
+        "medium": 3,
+        "high": 2
+      },
+      "pair_with": "cream",
+      "lather": "low",
+      "pumps_per_use": 5,
+      "size_ml": 250,
+      "price": 399
+    },
+    {
+      "id": "wash-peroxide-4",
+      "name": "Oxidising 4% peroxide wash",
+      "type": "wash",
+      "active": "Benzoyl peroxide",
+      "active_pct": 4,
+      "what_it_does": "Targets deep, stubborn breakouts on the back and chest. Can bleach towels and fabric.",
+      "concerns": [
+        "breakouts"
+      ],
+      "safe_areas": [
+        "back",
+        "shoulders",
+        "torso"
+      ],
+      "intimate_safe": false,
+      "fragrance": false,
+      "fragrance_longevity_note": null,
+      "exfoliant": false,
+      "rinse_off": true,
+      "strength_tier": "strong",
+      "max_uses_per_week": {
+        "low": 4,
+        "medium": 3,
+        "high": 0
+      },
+      "pair_with": "lotion",
+      "lather": "medium",
+      "pumps_per_use": 2,
+      "size_ml": 200,
+      "price": 349
+    },
+    {
+      "id": "scrub-aha-12",
+      "name": "Resurfacing 12% AHA scrub",
+      "type": "scrub",
+      "active": "Lactic and glycolic acid with fine beads",
+      "active_pct": 12,
+      "what_it_does": "A weekly polish for stubborn rough patches and dullness. Strong; not for sensitive skin.",
+      "concerns": [
+        "bumps",
+        "dark_marks",
+        "ingrowns",
+        "tan",
+        "rough_patches"
+      ],
+      "safe_areas": [
+        "arms",
+        "legs",
+        "back"
+      ],
+      "intimate_safe": false,
+      "fragrance": true,
+      "fragrance_longevity_note": null,
+      "exfoliant": true,
+      "rinse_off": true,
+      "strength_tier": "strong",
+      "max_uses_per_week": {
+        "low": 2,
+        "medium": 1,
+        "high": 0
+      },
+      "pair_with": "cream",
+      "lather": "low",
+      "pumps_per_use": null,
+      "dose_ml": 10,
+      "size_ml": 200,
+      "price": 499
+    },
+    {
+      "id": "lotion-ceramide",
+      "name": "Barrier ceramide lotion",
+      "type": "lotion",
+      "active": "Ceramides, cholesterol, fatty acids",
+      "active_pct": 3,
+      "what_it_does": "Rebuilds the skin barrier and calms tightness after active washes.",
+      "concerns": [
+        "dryness"
+      ],
+      "safe_areas": [
+        "back",
+        "shoulders",
+        "arms",
+        "underarms",
+        "torso",
+        "legs"
+      ],
+      "intimate_safe": false,
+      "fragrance": false,
+      "fragrance_longevity_note": null,
+      "exfoliant": false,
+      "rinse_off": false,
+      "strength_tier": "gentle",
+      "max_uses_per_week": {
+        "low": 7,
+        "medium": 7,
+        "high": 7
+      },
+      "pair_with": null,
+      "lather": null,
+      "pumps_per_use": 3,
+      "size_ml": 300,
+      "price": 449
+    },
+    {
+      "id": "lotion-urea-10",
+      "name": "Softening 10% urea lotion",
+      "type": "lotion",
+      "active": "Urea",
+      "active_pct": 10,
+      "what_it_does": "Draws water into dry skin and softens mild roughness.",
+      "concerns": [
+        "dryness",
+        "bumps",
+        "rough_patches"
+      ],
+      "safe_areas": [
+        "arms",
+        "legs",
+        "torso",
+        "back",
+        "shoulders"
+      ],
+      "intimate_safe": false,
+      "fragrance": false,
+      "fragrance_longevity_note": null,
+      "exfoliant": false,
+      "rinse_off": false,
+      "strength_tier": "gentle",
+      "max_uses_per_week": {
+        "low": 7,
+        "medium": 7,
+        "high": 7
+      },
+      "pair_with": null,
+      "lather": null,
+      "pumps_per_use": 3,
+      "size_ml": 250,
+      "price": 399
+    },
+    {
+      "id": "cream-urea-20",
+      "name": "Intensive 20% urea cream",
+      "type": "cream",
+      "active": "Urea",
+      "active_pct": 20,
+      "what_it_does": "Softens rough bumps and thick, flaky patches without the sting of strong acids.",
+      "concerns": [
+        "bumps",
+        "dryness",
+        "rough_patches"
+      ],
+      "safe_areas": [
+        "arms",
+        "legs",
+        "back",
+        "shoulders"
+      ],
+      "intimate_safe": false,
+      "fragrance": false,
+      "fragrance_longevity_note": null,
+      "exfoliant": false,
+      "rinse_off": false,
+      "strength_tier": "medium",
+      "max_uses_per_week": {
+        "low": 7,
+        "medium": 7,
+        "high": 7
+      },
+      "pair_with": null,
+      "lather": null,
+      "pumps_per_use": 3,
+      "size_ml": 300,
+      "price": 599
+    },
+    {
+      "id": "lotion-lactic-5",
+      "name": "Smoothing 5% lactic lotion",
+      "type": "lotion",
+      "active": "Lactic acid (AHA)",
+      "active_pct": 5,
+      "what_it_does": "A leave-on AHA that keeps working on bumps and uneven tone for hours after the shower.",
+      "concerns": [
+        "bumps",
+        "dark_marks",
+        "tan"
+      ],
+      "safe_areas": [
+        "arms",
+        "legs",
+        "back",
+        "shoulders",
+        "torso"
+      ],
+      "intimate_safe": false,
+      "fragrance": false,
+      "fragrance_longevity_note": null,
+      "exfoliant": true,
+      "rinse_off": false,
+      "strength_tier": "medium",
+      "max_uses_per_week": {
+        "low": 7,
+        "medium": 4,
+        "high": 2
+      },
+      "pair_with": null,
+      "lather": null,
+      "pumps_per_use": 3,
+      "size_ml": 200,
+      "price": 399
+    },
+    {
+      "id": "serum-brightening",
+      "name": "Brightening serum",
+      "type": "serum",
+      "active": "Niacinamide 10%, tranexamic acid 2%",
+      "active_pct": 12,
+      "what_it_does": "A leave-on that fades dark marks gradually. Works best with daily sunscreen on exposed skin.",
+      "concerns": [
+        "dark_marks",
+        "tan"
+      ],
+      "safe_areas": [
+        "back",
+        "shoulders",
+        "arms",
+        "underarms",
+        "torso",
+        "legs"
+      ],
+      "intimate_safe": false,
+      "fragrance": false,
+      "fragrance_longevity_note": null,
+      "exfoliant": false,
+      "rinse_off": false,
+      "strength_tier": "medium",
+      "max_uses_per_week": {
+        "low": 7,
+        "medium": 7,
+        "high": 4
+      },
+      "pair_with": null,
+      "lather": null,
+      "pumps_per_use": 2,
+      "size_ml": 50,
+      "price": 649,
+      "dose_ml": 1.5
+    },
+    {
+      "id": "lotion-even-tone",
+      "name": "Even-tone lotion",
+      "type": "lotion",
+      "active": "Niacinamide",
+      "active_pct": 4,
+      "what_it_does": "A gentle, fragrance-free leave-on for mild dark marks, including the bikini line.",
+      "concerns": [
+        "dark_marks",
+        "dryness",
+        "tan"
+      ],
+      "safe_areas": [
+        "back",
+        "shoulders",
+        "arms",
+        "underarms",
+        "torso",
+        "legs",
+        "bikini"
+      ],
+      "intimate_safe": true,
+      "fragrance": false,
+      "fragrance_longevity_note": null,
+      "exfoliant": false,
+      "rinse_off": false,
+      "strength_tier": "gentle",
+      "max_uses_per_week": {
+        "low": 7,
+        "medium": 7,
+        "high": 7
+      },
+      "pair_with": null,
+      "lather": null,
+      "pumps_per_use": 3,
+      "size_ml": 200,
+      "price": 449
+    },
+    {
+      "id": "gel-post-shave",
+      "name": "Soothing post-shave gel",
+      "type": "lotion",
+      "active": "Aloe and panthenol",
+      "active_pct": 2,
+      "what_it_does": "Calms razor bumps and redness after shaving or waxing. Fragrance-free.",
+      "concerns": [
+        "ingrowns",
+        "razor_burn"
+      ],
+      "safe_areas": [
+        "bikini",
+        "legs",
+        "underarms",
+        "arms"
+      ],
+      "intimate_safe": true,
+      "fragrance": false,
+      "fragrance_longevity_note": null,
+      "exfoliant": false,
+      "rinse_off": false,
+      "strength_tier": "gentle",
+      "max_uses_per_week": {
+        "low": 7,
+        "medium": 7,
+        "high": 7
+      },
+      "pair_with": null,
+      "lather": null,
+      "pumps_per_use": 2,
+      "size_ml": 100,
+      "price": 299,
+      "dose_ml": 2
+    },
+    {
+      "id": "serum-mandelic-5",
+      "name": "Ingrown relief serum",
+      "type": "serum",
+      "active": "Mandelic acid (AHA)",
+      "active_pct": 5,
+      "what_it_does": "A mild leave-on AHA that frees trapped hairs. Fragrance-free and safe on the bikini line.",
+      "concerns": [
+        "ingrowns",
+        "bumps"
+      ],
+      "safe_areas": [
+        "bikini",
+        "legs",
+        "underarms",
+        "arms"
+      ],
+      "intimate_safe": true,
+      "fragrance": false,
+      "fragrance_longevity_note": null,
+      "exfoliant": true,
+      "rinse_off": false,
+      "strength_tier": "medium",
+      "max_uses_per_week": {
+        "low": 4,
+        "medium": 3,
+        "high": 2
+      },
+      "pair_with": null,
+      "lather": null,
+      "pumps_per_use": 2,
+      "size_ml": 50,
+      "price": 499,
+      "dose_ml": 1
+    },
+    {
+      "id": "rollon-zinc",
+      "name": "Gentle zinc roll-on",
+      "type": "roll-on",
+      "active": "Zinc ricinoleate",
+      "active_pct": 2,
+      "what_it_does": "Traps odour without acids. Fragrance-free; the gentlest underarm option.",
+      "concerns": [
+        "odour"
+      ],
+      "safe_areas": [
+        "underarms"
+      ],
+      "intimate_safe": false,
+      "fragrance": false,
+      "fragrance_longevity_note": "No added scent, so nothing competes with your perfume.",
+      "exfoliant": false,
+      "rinse_off": false,
+      "strength_tier": "gentle",
+      "max_uses_per_week": {
+        "low": 7,
+        "medium": 7,
+        "high": 7
+      },
+      "pair_with": null,
+      "lather": null,
+      "pumps_per_use": 1,
+      "dose_ml": 0.5,
+      "size_ml": 50,
+      "price": 279
+    },
+    {
+      "id": "rollon-aha-bha-4-unscented",
+      "name": "4% AHA/BHA roll-on, unscented",
+      "type": "roll-on",
+      "active": "Lactic and salicylic acid",
+      "active_pct": 4,
+      "what_it_does": "Lowers the skin pH so odour bacteria struggle, and evens out underarm tone over time.",
+      "concerns": [
+        "odour",
+        "dark_marks"
+      ],
+      "safe_areas": [
+        "underarms"
+      ],
+      "intimate_safe": false,
+      "fragrance": false,
+      "fragrance_longevity_note": "No added scent, so it won't clash with your perfume. Odour control comes from the acids and lasts through the day.",
+      "exfoliant": true,
+      "rinse_off": false,
+      "strength_tier": "medium",
+      "max_uses_per_week": {
+        "low": 7,
+        "medium": 7,
+        "high": 4
+      },
+      "pair_with": null,
+      "lather": null,
+      "pumps_per_use": 1,
+      "dose_ml": 0.5,
+      "size_ml": 50,
+      "price": 349
+    },
+    {
+      "id": "rollon-aha-bha-4-scented",
+      "name": "4% AHA/BHA roll-on, scented",
+      "type": "roll-on",
+      "active": "Lactic and salicylic acid",
+      "active_pct": 4,
+      "what_it_does": "Same acids as the unscented version, with a light fresh scent.",
+      "concerns": [
+        "odour",
+        "dark_marks"
+      ],
+      "safe_areas": [
+        "underarms"
+      ],
+      "intimate_safe": false,
+      "fragrance": true,
+      "fragrance_longevity_note": "The scent is a light top note. Many people find it fades within 2 to 3 hours, while the acids keep working on odour.",
+      "exfoliant": true,
+      "rinse_off": false,
+      "strength_tier": "medium",
+      "max_uses_per_week": {
+        "low": 7,
+        "medium": 7,
+        "high": 4
+      },
+      "pair_with": null,
+      "lather": null,
+      "pumps_per_use": 1,
+      "dose_ml": 0.5,
+      "size_ml": 50,
+      "price": 349
+    }
+  ]
+}

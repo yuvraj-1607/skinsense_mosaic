@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkinSense</title>
+<meta name="description" content="Build a body-care routine by area: the right strength, how often to use it, and what to expect. Private and offline-first.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#map" aria-label="SkinSense home">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#ff7a66"/><path d="M9 17c1.5 2 3 3 5 3s3.5-1 5-3M10 10.5h.01M18 10.5h.01" stroke="#3a0c05" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+    SkinSense
+  </a>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#map" data-view="map">Body map</a>
+    <a href="#coach" data-view="coach">Coach</a>
+    <a href="#cart" data-view="cart">Smart cart</a>
+  </nav>
+</header>
+<p class="disc" role="note">Not medical advice. If your skin is painful, severe or getting worse, see a dermatologist.</p>
+<div id="remind" aria-live="polite"></div>
+<main id="app" tabindex="-1">
+  <section class="band"><div class="wrap"><p class="muted">Loading your routine builder…</p></div></section>
+</main>
+<footer>
+  <div class="wrap">SkinSense keeps everything on this device. Profiles, check-ins and photos never leave your browser. The product list is a generic, ingredient-based sample.</div>
+</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
